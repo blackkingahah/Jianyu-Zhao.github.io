@@ -28,6 +28,20 @@ const metaIcons = {
   "AI SEARCH": TbPhotoSearch,
 };
 
+function useCdnVideoPreferred() {
+  return typeof window !== "undefined" && window.location.hostname.endsWith("github.io");
+}
+
+function DemoVideoSources({ demo }) {
+  const preferCdn = useCdnVideoPreferred();
+  return (
+    <>
+      {preferCdn && demo.cdnVideo && <source src={demo.cdnVideo} type="video/mp4" />}
+      <source src={demo.video} type="video/mp4" />
+    </>
+  );
+}
+
 function ProjectMedia({ project }) {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -136,11 +150,13 @@ function DemoLightbox({ modal, onClose }) {
 
       {modal.kind === "videos" ? (
         <div className="project-lightbox-grid">
-          {modal.demos.map((demo) => (
+          {modal.demos.map((demo, idx) => (
             <figure className="project-lightbox-panel" key={demo.label}>
               <div className="project-lightbox-stage">
-                {demo.badge && <span className="demo-stage-badge">{demo.badge}</span>}
-                <video src={demo.video} poster={demo.poster} controls autoPlay muted loop playsInline />
+                {demo.badge && <span className={`demo-stage-badge${idx === 1 ? " is-output" : ""}`}>{demo.badge}</span>}
+                <video poster={demo.poster} controls autoPlay muted loop playsInline preload="auto">
+                  <DemoVideoSources demo={demo} />
+                </video>
               </div>
               <figcaption>
                 <strong>{demo.label}</strong>
@@ -182,23 +198,51 @@ function FeaturedDemoProject({ project, onOpenModal }) {
   const videoRefs = useRef([]);
   const [playing, setPlaying] = useState(false);
   const [inView, setInView] = useState(false);
+  const [shouldPreload, setShouldPreload] = useState(false);
+  const [readyFlags, setReadyFlags] = useState({});
 
+  // Start silent background preloading well before the user reaches #projects
   useEffect(() => {
     const el = stageRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldPreload(true);
       setInView(true);
       return undefined;
     }
-    const observer = new IntersectionObserver(
+
+    const preloadObserver = new IntersectionObserver(
       (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting);
-        setInView(visible);
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldPreload(true);
+          preloadObserver.disconnect();
+        }
       },
-      { threshold: 0.25 },
+      { rootMargin: "1500px 0px" },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+    preloadObserver.observe(el);
+
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.18 },
+    );
+    playObserver.observe(el);
+
+    return () => {
+      preloadObserver.disconnect();
+      playObserver.disconnect();
+    };
   }, []);
+
+  // Trigger browser fetch once preload flips on
+  useEffect(() => {
+    if (!shouldPreload) return;
+    const videos = videoRefs.current.filter(Boolean);
+    videos.forEach((v) => {
+      if (v.readyState === 0) v.load();
+    });
+  }, [shouldPreload]);
 
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -213,6 +257,10 @@ function FeaturedDemoProject({ project, onOpenModal }) {
       setPlaying(false);
     }
   }, [inView]);
+
+  const markReady = (idx) => {
+    setReadyFlags((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+  };
 
   const togglePlay = () => {
     const videos = videoRefs.current.filter(Boolean);
@@ -278,16 +326,23 @@ function FeaturedDemoProject({ project, onOpenModal }) {
               {demo.badge && (
                 <span className={`demo-stage-badge${idx === 1 ? " is-output" : ""}`}>{demo.badge}</span>
               )}
+              {inView && !readyFlags[idx] && (
+                <span className="demo-buffering-pill" aria-live="polite">Loading video…</span>
+              )}
               <video
                 ref={(el) => { videoRefs.current[idx] = el; }}
-                src={demo.video}
                 poster={demo.poster}
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload={shouldPreload ? "auto" : "metadata"}
+                onLoadedData={() => markReady(idx)}
+                onCanPlay={() => markReady(idx)}
+                onPlaying={() => markReady(idx)}
                 aria-label={`${demo.label} — ${project.title}`}
-              />
+              >
+                <DemoVideoSources demo={demo} />
+              </video>
             </div>
             <figcaption>
               <strong>{demo.label}</strong>

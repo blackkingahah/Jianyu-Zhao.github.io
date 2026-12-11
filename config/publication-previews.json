@@ -8,7 +8,7 @@
     "takeaway": "Decouple uncertain geometric guidance from appearance reconstruction to achieve robust, structure-preserving visual restoration.",
     "intro": "Under severe visual degradation, auxiliary geometric priors provide valuable nonlocal layout cues, yet directly fusing imperfect geometry into appearance representations can propagate structural artifacts. This sole first-author manuscript explores a decoupled geometry-conditioned restoration framework currently under double-blind review at ICLR 2027 (initial review scores: 3/3/2, avg. 2.67/4.0, ~Top 20%–25%). Exact method naming, architectural modules, and detailed benchmark tables are intentionally abstracted until review concludes.",
     "headline": "High-Level Conceptual Overview (Anonymized)",
-    "figure": "assets/publications/iclr2027-fig1.png",
+    "figure": "assets/publications/iclr2027-fig1.webp",
     "figureCaption": "Figure 1 · Comparison of RGB-only restoration, direct depth fusion, and geometry-guided propagation (specific title and architectural details anonymized for ICLR 2027 double-blind review).",
     "steps": [
       {
@@ -39,7 +39,7 @@
     "takeaway": "Factorize global degradation severity and localized spatial adaptivity outside a pretrained generative prior for single-step real-world restoration.",
     "intro": "Pretrained latent generative models offer strong visual priors for single-step image restoration, yet their scalar conditioning interface cannot simultaneously capture cross-image severity and spatially non-uniform scene degradation. This co-first-author manuscript (advisor 1st, Jianyu Zhao 2nd listed) under review at CVPR 2027 separates per-image scheduling from external spatial latent modulation while keeping the pretrained interface untouched. Specific naming, equations, figures, and benchmark numbers are withheld during double-blind review.",
     "headline": "Teaser Overview & Qualitative Results (Anonymized)",
-    "figure": "assets/publications/cvpr2027-teaser.png",
+    "figure": "assets/publications/cvpr2027-teaser.webp",
     "figureCaption": "Figure 1 · Teaser overview: normalized metric radar, global vs. spatial modulation, and real-world night, forest, and traffic qualitative comparisons (title and naming anonymized for CVPR 2027 double-blind review).",
     "steps": [
       {

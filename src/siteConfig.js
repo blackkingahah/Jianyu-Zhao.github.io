@@ -78,6 +78,8 @@ export const experiences = experienceItems.map((experience) => ({
   logo: resolveAsset(experience.logo),
 }));
 
+const VIDEO_CDN_BASE = "https://cdn.jsdelivr.net/gh/blackkingahah/Jianyu-Zhao.github.io@main/src/";
+
 export const projects = projectItems.map((project) => ({
   ...project,
   image: resolveAsset(project.image),
@@ -85,6 +87,7 @@ export const projects = projectItems.map((project) => ({
   demos: project.demos?.map((demo) => ({
     ...demo,
     video: resolveAsset(demo.video),
+    cdnVideo: demo.video ? `${VIDEO_CDN_BASE}${demo.video}` : undefined,
     poster: resolveAsset(demo.poster),
   })),
   keyframes: project.keyframes?.map((kf) => ({

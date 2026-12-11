@@ -13,7 +13,7 @@
         "badge": "INPUT · 3D UNPROJECTION",
         "label": "Sparse 3D Point-Cloud Render",
         "caption": "2D views unprojected into 3D point clouds along a novel camera trajectory (black regions mark unobserved occlusions).",
-        "video": "assets/projects/pku-world-pointcloud.mp4",
+        "video": "assets/projects/pku-world-pointcloud-fast.mp4",
         "poster": "assets/projects/pku-pc-f1.jpg"
       },
       {

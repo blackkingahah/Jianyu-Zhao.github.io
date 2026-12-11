@@ -125,6 +125,24 @@
   border-color: rgba(182, 194, 255, 0.36);
 }
 
+.demo-buffering-pill {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 20, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6ebff;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
 .featured-demo-pane figcaption {
   padding: 0.62rem 0.78rem 0.68rem;
   display: flex;
