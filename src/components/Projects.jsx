@@ -163,11 +163,11 @@ function DemoLightbox({ modal, onClose }) {
           </figure>
           <figure className="project-lightbox-panel">
             <div className="project-lightbox-stage">
-              <span className="demo-stage-badge is-output">OUTPUT · WORLD MODEL</span>
+              <span className="demo-stage-badge is-output">{modal.outputBadge || "OUTPUT · WORLD MODEL"}</span>
               <img src={modal.keyframe.outputImage} alt={`${modal.keyframe.label} — world-model completion`} />
             </div>
             <figcaption>
-              <strong>Streaming World-Model Completion</strong>
+              <strong>{modal.outputLabel || "Streaming World-Model Completion"}</strong>
               <span>{modal.keyframe.caption}</span>
             </figcaption>
           </figure>
@@ -301,7 +301,7 @@ function FeaturedDemoProject({ project, onOpenModal }) {
       {Array.isArray(project.keyframes) && project.keyframes.length > 0 && (
         <div className="featured-keyframes-block">
           <div className="featured-keyframes-header">
-            <span>TRAJECTORY KEYFRAME COMPARISONS (3D POINT CLOUD → WORLD-MODEL COMPLETION)</span>
+            <span>TRAJECTORY KEYFRAME COMPARISONS (3D POINT CLOUD → {project.demos?.[1]?.badge?.replace(/^OUTPUT\s*·\s*/i, "") || "WORLD-MODEL COMPLETION"})</span>
             <small>Click any pair to inspect full-resolution frames</small>
           </div>
           <div className="featured-keyframes-grid">
@@ -316,6 +316,8 @@ function FeaturedDemoProject({ project, onOpenModal }) {
                   eyebrow: `KEYFRAME COMPARISON · ${kf.label.toUpperCase()}`,
                   title: project.title,
                   keyframe: kf,
+                  outputBadge: project.demos?.[1]?.badge,
+                  outputLabel: project.demos?.[1]?.label,
                 })}
               >
                 <div className="keyframe-pair-images">
