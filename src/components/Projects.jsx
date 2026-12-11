@@ -362,7 +362,7 @@ export default function Projects() {
       ))}
 
       {standardProjects.length > 0 && (
-        <div className={`project-grid${standardProjects.length === 2 ? " is-two-col" : ""}`}>
+        <div className={`project-grid${standardProjects.length === 1 ? " is-single-col" : standardProjects.length === 2 ? " is-two-col" : ""}`}>
           {standardProjects.map((project) => (
             <article className="project-card" key={project.title}>
               <ProjectMediaFrame project={project} />

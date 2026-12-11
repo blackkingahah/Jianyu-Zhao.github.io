@@ -280,6 +280,26 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.project-grid.is-single-col {
+  grid-template-columns: 1fr;
+}
+
+.project-grid.is-single-col .project-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.project-grid.is-single-col .project-media-frame {
+  width: 280px;
+  height: auto;
+  min-height: 196px;
+  border-radius: 11px 0 0 11px;
+}
+
+.project-grid.is-single-col .project-card h3 {
+  min-height: 0;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
@@ -605,9 +625,18 @@
   .featured-keyframes-grid,
   .project-grid,
   .project-grid.is-two-col,
+  .project-grid.is-single-col,
   .project-lightbox-grid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
+  }
+  .project-grid.is-single-col .project-card {
+    flex-direction: column;
+  }
+  .project-grid.is-single-col .project-media-frame {
+    width: 100%;
+    height: 190px;
+    border-radius: 11px 11px 0 0;
   }
   .project-card h3 { min-height: 0; }
 }
