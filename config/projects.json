@@ -44,13 +44,5 @@
         "outputImage": "assets/projects/pku-gen-f3.jpg"
       }
     ]
-  },
-  {
-    "title": "Geometry-Guided & One-Step Generative Visual Restoration (Anonymized)",
-    "image": "assets/publications/iclr2027-qualitative.png",
-    "meta": "ICLR 2027 · CVPR 2027",
-    "text": "Computer vision research spanning decoupled geometry-guided visual restoration and spatially adaptive one-step generative-prior restoration under real-world degradation, focusing on structural fidelity, perturbation robustness, and downstream recognition.",
-    "note": "Sole 1st-author ICLR 2027 submission (3/3/2, avg. 2.67/4.0, ~Top 20%–25%) & Co-1st-author CVPR 2027 submission (advisor 1st, 2nd listed); details withheld during double-blind review.",
-    "action": "github"
   }
 ]
