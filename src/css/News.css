@@ -1,34 +1,64 @@
+.news-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.news-header .card-title {
+    margin-bottom: 0;
+}
+
+.news-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.24rem 0.65rem;
+    border: 1px solid #dfe3f0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--theme-text-color);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.news-toggle-btn::before,
+.news-footer-toggle::before {
+    content: none;
+}
+
+.news-toggle-btn:hover {
+    background: var(--theme-color-surface);
+    border-color: var(--theme-color-border);
+    transform: translateY(-1px);
+}
+
+.news-box {
+    margin-top: 0.55rem;
+    border-radius: 10px;
+    background: #fcfcfd;
+    border: 1px solid #e8eaf2;
+    overflow: hidden;
+}
+
 .news-list {
     margin: 0;
-    max-height: 6em; /* Limit the visible list height */
-    overflow-y: auto; /* Scroll longer lists */
-    /*border: none;*/
-    padding: 6px 12px ;
-    /*background: #fff;*/
-    border-radius: 8px;
-    background: #fcfcfc;
-    border: 1px solid #eee;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--theme-color) 65%, transparent) transparent;
+    padding: 6px 14px;
+    list-style: none;
 }
-
-.news-list::-webkit-scrollbar {
-    width: 2px;
-}
-
-.news-list::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--theme-color) 65%, transparent);
-}
-
 
 .news-list li {
     display: grid;
-    grid-template-columns: 80px 1fr; /* Date on the left, content on the right */
-
-    padding: 2px 0;
-    align-items: center;
-    font-size: 0.8rem;
-    border-bottom: 1px dashed #acacac;
+    grid-template-columns: 78px 1fr;
+    gap: 0.4rem;
+    padding: 7px 0;
+    align-items: baseline;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    border-bottom: 1px dashed #d8dce8;
 }
 
 .news-list li:last-child {
@@ -37,27 +67,80 @@
 
 .news-time {
     font-weight: 700;
-    color: var(--theme-color-pale);
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-color-soft);
 }
 
 .news-content {
-    color: #333;
+    color: #333846;
 }
 
 .news-ref {
-    color: #242424;
+    color: #202536;
     font-weight: 600;
     font-style: italic;
     text-decoration: none;
-    cursor: pointer;
     transition: color 0.2s;
 }
 
-:root[data-theme="dark"] .news-list {
+a.news-ref {
+    cursor: pointer;
+}
+
+a.news-ref:hover {
+    color: var(--theme-text-color);
+    text-decoration: underline;
+}
+
+.news-footer-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32rem;
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    border: 0;
+    border-top: 1px solid #eceef6;
+    background: #f6f7fb;
+    color: var(--theme-text-color);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.news-footer-toggle:hover {
+    background: var(--theme-color-surface);
+}
+
+:root[data-theme="dark"] .news-toggle-btn {
+    background: var(--theme-surface-soft);
+    border-color: var(--theme-border);
+    color: var(--theme-text-color);
+}
+
+:root[data-theme="dark"] .news-toggle-btn:hover {
+    background: var(--theme-surface-strong);
+    border-color: var(--theme-color-border);
+}
+
+:root[data-theme="dark"] .news-box {
     background-color: var(--theme-surface-soft);
     border-color: var(--theme-surface-strong);
 }
+
 :root[data-theme="dark"] .news-list li { border-color: var(--theme-border); }
-:root[data-theme="dark"] .news-time { color: var(--page-muted); }
+:root[data-theme="dark"] .news-time { color: var(--theme-color-soft); }
 :root[data-theme="dark"] :is(.news-content, .news-ref) { color: var(--page-text); }
 :root[data-theme="dark"] a.news-ref:hover { color: var(--theme-text-color); }
+
+:root[data-theme="dark"] .news-footer-toggle {
+    background: var(--theme-surface);
+    border-top-color: var(--theme-border);
+    color: var(--theme-text-color);
+}
+
+:root[data-theme="dark"] .news-footer-toggle:hover {
+    background: var(--theme-surface-strong);
+}
