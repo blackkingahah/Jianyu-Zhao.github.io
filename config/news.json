@@ -1,0 +1,66 @@
+[
+  {
+    "date": "2026.11",
+    "segments": [
+      { "text": "Submitted a " },
+      { "text": "co-first-author (advisor 1st, 2nd listed)", "strong": true },
+      { "text": " one-step generative visual restoration manuscript (anonymized for double-blind review) to " },
+      { "text": "CVPR 2027", "strong": true },
+      { "text": "." }
+    ]
+  },
+  {
+    "date": "2026.10",
+    "segments": [
+      { "text": "Joined " },
+      { "text": "Tsinghua Shenzhen International Graduate School (Tsinghua University)", "strong": true },
+      { "text": " as a Research Intern working on controllable video generation and GUI Agent RSI." }
+    ]
+  },
+  {
+    "date": "2026.09",
+    "segments": [
+      { "text": "Submitted a " },
+      { "text": "sole first-author visual restoration manuscript", "strong": true },
+      { "text": " (anonymized for double-blind review) to " },
+      { "text": "ICLR 2027", "strong": true },
+      { "text": ", receiving review scores of " },
+      { "text": "3/3/2 (avg. 2.67/4.0, ~Top 20%–25%)", "strong": true },
+      { "text": "." }
+    ]
+  },
+  {
+    "date": "2026.08",
+    "segments": [
+      { "text": "Concluded research internship at the " },
+      { "text": "School of Computer Science, Peking University", "strong": true },
+      { "text": ", working on sparse-view streaming 3D world generation and cross-view object consistency." }
+    ]
+  },
+  {
+    "date": "2026.07",
+    "segments": [
+      { "text": "Won " },
+      { "text": "Hebei Provincial Special Prize (Grand Prize)", "strong": true },
+      { "text": " in the 15th \"Challenge Cup\" College Student Entrepreneurship Competition." }
+    ]
+  },
+  {
+    "date": "2026.04",
+    "segments": [
+      { "text": "Joined the " },
+      { "text": "School of Computer Science, Peking University", "strong": true },
+      { "text": " as a Research Intern in Embodied AI & Spatial Intelligence." }
+    ]
+  },
+  {
+    "date": "2025.11",
+    "segments": [
+      { "text": "Won " },
+      { "text": "National Second Prize", "strong": true },
+      { "text": " in the 2025 CUMCM Mathematical Modeling Contest (team leader) and achieved " },
+      { "text": "Comprehensive Rank 1 / 136 & GPA Rank 2 / 136 (GPA 3.96/4.0)", "strong": true },
+      { "text": " at HEBUT." }
+    ]
+  }
+]

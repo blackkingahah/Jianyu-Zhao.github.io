@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Streaming Camera-Controlled 3D World Model for Cross-View Consistency",
+    "image": "assets/projects/embodied-world.svg",
+    "meta": "Embodied AI",
+    "text": "Built atop Wan2.1/2.2 with contrastive learning, this streaming spatial world model unprojects sparse 2D photos into 3D point clouds via camera poses and depth, jointly performing rendering, completion, and instance segmentation for unbounded object-locked camera trajectories on RealEstate5k.",
+    "note": "Research internship project at School of Computer Science, Peking University (2026.04 – 2026.08).",
+    "action": "github"
+  },
+  {
+    "title": "Geometry-Guided & One-Step Generative Visual Restoration (Anonymized)",
+    "image": "assets/publications/iclr2027-anonymous-restoration.svg",
+    "meta": "ICLR 2027 · CVPR 2027",
+    "text": "Computer vision research spanning decoupled geometry-guided visual restoration and spatially adaptive one-step generative-prior restoration under real-world degradation, focusing on structural fidelity, perturbation robustness, and downstream recognition.",
+    "note": "Sole 1st-author ICLR 2027 submission (3/3/2, avg. 2.67/4.0, ~Top 20%–25%) & Co-1st-author CVPR 2027 submission (advisor 1st, 2nd listed); details withheld during double-blind review.",
+    "action": "github"
+  },
+  {
+    "title": "Multi-GPU Deep Learning, STM32 Embedded & Mathematical Modeling",
+    "image": "assets/projects/engineering-stack.svg",
+    "meta": "Engineering & AI",
+    "text": "Full-pipeline deep learning and multi-GPU cluster training workflows paired with STM32 microcontroller design (Excellent), electronic system fabrication (Excellent), Origin/Visio scientific plotting, and National 2nd Prize in the 2025 CUMCM Mathematical Contest in Modeling.",
+    "note": "Core engineering foundation spanning embedded hardware, distributed training, and algorithmic modeling.",
+    "action": "github"
+  }
+]

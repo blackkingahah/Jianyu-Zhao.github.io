@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EDF2F9"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" rx="14" fill="url(#sbg)"/>
+  <text x="24" y="34" fill="#334155" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="14">Systems, Modeling &amp; Research Engineering</text>
+  <text x="24" y="52" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="10">Multi-GPU DL Pipelines · STM32 Hardware · National Competition Awards</text>
+
+  <!-- Card 1: Multi-GPU DL -->
+  <rect x="24" y="70" width="136" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="42" y="88" width="100" height="44" rx="7" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <rect x="52" y="98" width="18" height="24" rx="3" fill="#6366F1"/>
+  <rect x="75" y="98" width="18" height="24" rx="3" fill="#7467DF"/>
+  <rect x="98" y="98" width="18" height="24" rx="3" fill="#8B94C5"/>
+  <circle cx="127" cy="110" r="5" fill="#10B981"/>
+  <text x="92" y="154" text-anchor="middle" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5">Multi-GPU DL</text>
+  <text x="92" y="170" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="8.6">Distributed Cluster</text>
+  <text x="92" y="183" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="8.6">End-to-End Training</text>
+
+  <!-- Card 2: STM32 Embedded -->
+  <rect x="172" y="70" width="136" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="210" y="88" width="60" height="44" rx="7" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="240" y="114" text-anchor="middle" fill="#047857" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11">STM32</text>
+  <!-- Chip pins -->
+  <line x1="201" y1="98" x2="210" y2="98" stroke="#10B981" stroke-width="2"/>
+  <line x1="201" y1="110" x2="210" y2="110" stroke="#10B981" stroke-width="2"/>
+  <line x1="201" y1="122" x2="210" y2="122" stroke="#10B981" stroke-width="2"/>
+  <line x1="270" y1="98" x2="279" y2="98" stroke="#10B981" stroke-width="2"/>
+  <line x1="270" y1="110" x2="279" y2="110" stroke="#10B981" stroke-width="2"/>
+  <line x1="270" y1="122" x2="279" y2="122" stroke="#10B981" stroke-width="2"/>
+  <text x="240" y="154" text-anchor="middle" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5">Embedded MCU</text>
+  <text x="240" y="170" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="8.6">STM32 Firmware</text>
+  <text x="240" y="183" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="8.6">&amp; Hardware Lab</text>
+
+  <!-- Card 3: Math Modeling & Sci-Vis -->
+  <rect x="320" y="70" width="136" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="338" y="88" width="100" height="44" rx="7" fill="#FFF7ED" stroke="#FDBA74"/>
+  <path d="M348 122 L366 112 L384 117 L404 98 L426 104" stroke="#EA580C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="404" cy="98" r="3" fill="#EA580C"/>
+  <text x="388" y="154" text-anchor="middle" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5">CUMCM &amp; SciVis</text>
+  <text x="388" y="170" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="8.6">National 2nd Prize</text>
+  <text x="388" y="183" text-anchor="middle" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="8.6">Origin · Visio · PPT</text>
+
+  <!-- Bottom Banner -->
+  <rect x="24" y="216" width="432" height="60" rx="10" fill="#FFFFFF" stroke="#D5DCEB"/>
+  <text x="42" y="241" fill="#3B4278" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5">Academic Foundation · HEBUT Comp. 1/136 · GPA 2/136 (3.96/4.0)</text>
+  <text x="42" y="259" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="9.2">Linear Algebra (100) · College Physics (100) · Advanced Math (99) · Programming (98)</text>
+</svg>

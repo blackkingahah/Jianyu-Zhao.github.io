@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="ebg" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2238"/>
+      <stop offset="100%" stop-color="#2D355C"/>
+    </linearGradient>
+    <marker id="earr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#A5B4FC"/>
+    </marker>
+  </defs>
+  <rect width="480" height="300" rx="14" fill="url(#ebg)"/>
+  <!-- Subtle perspective grid -->
+  <g stroke="#6366F1" stroke-opacity="0.16" stroke-width="1">
+    <line x1="20" y1="240" x2="460" y2="240"/>
+    <line x1="40" y1="265" x2="440" y2="265"/>
+    <line x1="90" y1="215" x2="390" y2="215"/>
+    <line x1="240" y1="205" x2="240" y2="285"/>
+    <line x1="170" y1="215" x2="110" y2="285"/>
+    <line x1="310" y1="215" x2="370" y2="285"/>
+  </g>
+
+  <text x="24" y="34" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13.5">Streaming Camera-Controlled 3D World Model</text>
+  <text x="24" y="52" fill="#A5B4FC" font-family="Inter, Arial, sans-serif" font-size="10">Peking University CS · Sparse-View Cross-Object Consistency</text>
+
+  <!-- Step 1: Sparse Images + Pose -->
+  <rect x="24" y="72" width="108" height="122" rx="10" fill="#2A3052" stroke="#535D94"/>
+  <text x="78" y="92" text-anchor="middle" fill="#E0E7FF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10">Sparse Views</text>
+  <rect x="36" y="102" width="46" height="34" rx="5" fill="#4338CA" opacity="0.55" stroke="#818CF8"/>
+  <rect x="64" y="114" width="46" height="34" rx="5" fill="#0EA5E9" opacity="0.45" stroke="#7DD3FC"/>
+  <text x="78" y="168" text-anchor="middle" fill="#C7D2FE" font-family="Inter, Arial, sans-serif" font-size="8.8">Camera Pose</text>
+  <text x="78" y="181" text-anchor="middle" fill="#C7D2FE" font-family="Inter, Arial, sans-serif" font-size="8.8">+ Depth Prior</text>
+
+  <path d="M132 133 L156 133" stroke="#A5B4FC" stroke-width="1.8" marker-end="url(#earr)"/>
+
+  <!-- Step 2: 3D Point Cloud + Wan2.1/2.2 -->
+  <rect x="160" y="72" width="154" height="122" rx="10" fill="#2A3052" stroke="#6366F1"/>
+  <text x="237" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10">2D→3D Unprojection</text>
+  <!-- Stylized 3D point cloud cube -->
+  <g transform="translate(192, 102)">
+    <polygon points="45,4 82,22 45,40 8,22" fill="#6366F1" fill-opacity="0.22" stroke="#818CF8" stroke-width="1.2"/>
+    <circle cx="32" cy="20" r="2.5" fill="#38BDF8"/>
+    <circle cx="46" cy="14" r="2.5" fill="#F472B6"/>
+    <circle cx="58" cy="24" r="2.5" fill="#34D399"/>
+    <circle cx="42" cy="29" r="2.5" fill="#FBBF24"/>
+    <circle cx="24" cy="25" r="2" fill="#A5B4FC"/>
+    <circle cx="66" cy="18" r="2" fill="#A5B4FC"/>
+  </g>
+  <rect x="174" y="150" width="126" height="32" rx="6" fill="#373F6E" stroke="#7467DF"/>
+  <text x="237" y="164" text-anchor="middle" fill="#EEF2FF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.8">Wan2.1/2.2 Streaming</text>
+  <text x="237" y="176" text-anchor="middle" fill="#C7D2FE" font-family="Inter, Arial, sans-serif" font-size="8">Contrastive Completion</text>
+
+  <path d="M314 133 L338 133" stroke="#A5B4FC" stroke-width="1.8" marker-end="url(#earr)"/>
+
+  <!-- Step 3: Object-Locked Trajectory -->
+  <rect x="342" y="72" width="114" height="122" rx="10" fill="#2A3052" stroke="#34D399"/>
+  <text x="399" y="92" text-anchor="middle" fill="#A7F3D0" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10">Object Locking</text>
+  <!-- Trajectory arc + tracked instance boxes -->
+  <path d="M356 144 Q399 104 442 138" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+  <rect x="366" y="122" width="24" height="22" rx="4" fill="#10B981" fill-opacity="0.28" stroke="#34D399" stroke-width="1.4"/>
+  <rect x="408" y="116" width="24" height="22" rx="4" fill="#10B981" fill-opacity="0.28" stroke="#34D399" stroke-width="1.4"/>
+  <text x="399" y="168" text-anchor="middle" fill="#D1FAE5" font-family="Inter, Arial, sans-serif" font-size="8.5">Instance Seg.</text>
+  <text x="399" y="181" text-anchor="middle" fill="#D1FAE5" font-family="Inter, Arial, sans-serif" font-size="8.5">Infinite Camera</text>
+
+  <!-- Bottom Metrics Pill -->
+  <rect x="24" y="216" width="432" height="58" rx="10" fill="#232846" stroke="#454E80"/>
+  <text x="42" y="240" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5">RealEstate5k Unbounded Trajectory Exploration</text>
+  <text x="42" y="258" fill="#B8C2E8" font-family="Inter, Arial, sans-serif" font-size="9.5">Consistent cross-view instance tracking from sparse images matching full-frame world models.</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#58609B"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#CFD3E6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M12 42 C20 30, 28 30, 34 38 C40 46, 46 28, 52 20" stroke="#A6B0E8" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+  <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="25" letter-spacing="0.5">JZ</text>
+</svg>

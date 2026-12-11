@@ -1,0 +1,53 @@
+[
+  {
+    "id": "iclr2027-restoration",
+    "image": "assets/publications/iclr2027-anonymous-restoration.svg",
+    "title": "Geometry-Guided Visual Restoration under Adverse Conditions (Title Anonymized)",
+    "abstract": "Restoring clear, structure-consistent visual scenes under severe environmental and imaging degradation remains challenging, particularly when auxiliary geometric priors inferred from degraded observations are noisy or unreliable. This manuscript investigates a geometry-guided visual restoration paradigm that decouples structural conditioning from appearance reconstruction, improving global structural coherence and robustness to geometric perturbations across diverse imaging scenarios. The manuscript is currently under double-blind review at ICLR 2027 (review scores: 3/3/2, average 2.67/4.0, approximately Top 20%–25% under the 1–4 rating scale). Specific paper title, module names, co-author list, figures, and detailed quantitative benchmarks are intentionally abstracted during review and will be disclosed upon decision.",
+    "authors": [
+      { "text": "Jianyu Zhao", "strong": true },
+      { "text": " et al. (Co-authors anonymized during double-blind review)" }
+    ],
+    "authorTag": {
+      "label": "Sole 1st Author · Review 3/3/2 (Avg. 2.67/4 · ~Top 20%–25%)",
+      "type": "rank"
+    },
+    "venue": "ICLR 2027 · Under Review",
+    "ccf": "CCF-A",
+    "venueType": "conference",
+    "tags": [
+      "Computer Vision",
+      "Visual Restoration",
+      "Geometry Guidance",
+      "Double-Blind Review"
+    ],
+    "link": "#iclr2027-restoration",
+    "citation": "J. Zhao et al., “Geometry-Guided Visual Restoration under Adverse Conditions (Title Anonymized),” Manuscript under review at ICLR 2027 (Review scores: 3/3/2, avg. 2.67/4.0, ~Top 20%–25%), 2026."
+  },
+  {
+    "id": "cvpr2027-onestep-restoration",
+    "image": "assets/publications/cvpr2027-anonymous-diffusion.svg",
+    "title": "Spatially Adaptive One-Step Generative Prior for Real-World Visual Restoration (Title Anonymized)",
+    "abstract": "Real-world environmental degradation varies substantially both across images and across spatial regions within a scene, yet existing single-step restoration pipelines built on pretrained latent generative priors typically expose only a single global conditioning scalar. This manuscript studies a decoupled conditioning formulation that separates image-level degradation scheduling from localized spatial modulation outside the pretrained backbone, preserving the original single-evaluation interface while improving real-world perceptual fidelity and downstream recognition. Currently under double-blind review at CVPR 2027 (co-first author: advisor 1st, Jianyu Zhao 2nd listed). Specific paper title, methodological naming, architectural components, co-author list, figures, and quantitative tables are intentionally anonymized during review and will be released upon decision.",
+    "authors": [
+      { "text": "Advisor*, " },
+      { "text": "Jianyu Zhao*", "strong": true },
+      { "text": " et al. (*Equal contribution; co-authors anonymized during double-blind review)" }
+    ],
+    "authorTag": {
+      "label": "Co-First Author (Advisor 1st · 2nd Listed)",
+      "type": "rank"
+    },
+    "venue": "CVPR 2027 · Under Review",
+    "ccf": "CCF-A",
+    "venueType": "conference",
+    "tags": [
+      "Computer Vision",
+      "Generative Prior",
+      "One-Step Restoration",
+      "Double-Blind Review"
+    ],
+    "link": "#cvpr2027-onestep-restoration",
+    "citation": "Advisor*, J. Zhao* et al. (*Equal contribution), “Spatially Adaptive One-Step Generative Prior for Real-World Visual Restoration (Title Anonymized),” Manuscript under review at CVPR 2027, 2026."
+  }
+]

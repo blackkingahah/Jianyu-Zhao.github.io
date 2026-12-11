@@ -1,0 +1,211 @@
+.profile-pic{
+    display: block;
+    width: 78%;
+    max-width: 218px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    margin: 0 auto 0.9rem;
+    border-radius: 20px;
+    border: 1px solid var(--theme-color-pale);
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(88, 96, 155, 0.14);
+}
+.hero-grid{
+}
+
+@media (max-width: 1100px) {
+    .profile-pic{
+        width: min(58%, 235px);
+        margin-top: 3rem;
+    }
+
+    .meta-description {
+        width: 100%;
+    }
+
+    .meta-description-row {
+        justify-content: center;
+    }
+}
+
+.hero-meta{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.meta-name{
+    font-weight: 900;
+    font-size: 1.5rem;
+    font-style: italic;
+}
+.meta-description{
+    display: grid;
+    gap: 0.42rem;
+    margin: 1rem 0;
+    font-size: 0.82rem;
+    color: #acacac;
+}
+
+.meta-description-row {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    line-height: 1.35;
+}
+
+.meta-description-row svg {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    color: var(--theme-text-color);
+    stroke-width: 1.8;
+}
+.meta-linkitem{
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    background-color: var(--theme-color-surface);
+    border-radius: 8px;
+    padding: 4px 12px;
+    color: var(--theme-text-color);
+    font-family: 'Sigmar One', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15rem;
+}
+
+.contact-small{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.4rem;
+    margin-top: 0.8rem;
+}
+.hero-contacts{
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    width: 15rem;
+    margin-top: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    box-sizing: border-box;
+    border: 1px solid var(--theme-color-pale);
+    border-radius: 10px;
+    background: var(--theme-color-surface-soft);
+}
+.hero-contact-row{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+.hero-contact-icon{
+    width: 0.98rem;
+    height: 0.98rem;
+    flex: 0 0 auto;
+    color: var(--theme-text-color);
+}
+.hero-contact-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    flex: 1 1 auto;
+    line-height: 1.25;
+}
+.hero-contact-label{
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8b90a0;
+}
+.hero-contact-value{
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #2f3342;
+    user-select: text;
+}
+.hero-contact-value:hover{
+    color: var(--theme-text-color);
+}
+.hero-contact-copy{
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #8b90a0;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.hero-contact-copy::before{ content: none; }
+.hero-contact-copy:hover{
+    color: var(--theme-text-color);
+    background: #fff;
+    border-color: var(--theme-color-pale);
+}
+.hero-contact-copy.is-copied{
+    color: #3d7a5e;
+}
+.meta-link{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.icon-link{
+    font-size: 1.4rem;
+    color: var(--theme-text-color);
+}
+.small-text{
+    color: #acacac;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: normal;
+    font-style: italic;
+}
+
+:root[data-theme="dark"] .profile-pic {
+    border-color: var(--theme-border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .hero-contacts {
+    background: var(--theme-surface-soft);
+    border-color: var(--theme-border);
+}
+
+:root[data-theme="dark"] .hero-contact-value {
+    color: var(--page-text);
+}
+
+:root[data-theme="dark"] :is(.hero-contact-label, .hero-contact-copy) {
+    color: var(--page-muted);
+}
+
+:root[data-theme="dark"] .hero-contact-copy:hover {
+    background: var(--theme-surface-strong);
+    border-color: var(--theme-color-border);
+    color: var(--theme-text-color);
+}
+
+:root[data-theme="dark"] .hero-contact-copy.is-copied {
+    color: #9ad7b8;
+}
+
+:root[data-theme="dark"] :is(.meta-description, .small-text) {
+    color: var(--page-muted);
+}

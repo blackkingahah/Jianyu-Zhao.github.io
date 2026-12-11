@@ -1,0 +1,64 @@
+{
+  "iclr2027-restoration": {
+    "template": "narrative",
+    "abstractExpanded": false,
+    "blendFigureBackground": false,
+    "name": "Anonymous Manuscript · ICLR 2027",
+    "category": "COMPUTER VISION · UNDER REVIEW · SCORES 3/3/2 (~TOP 20%–25%)",
+    "takeaway": "Decouple uncertain geometric guidance from appearance reconstruction to achieve robust, structure-preserving visual restoration.",
+    "intro": "Under severe visual degradation, auxiliary geometric priors provide valuable nonlocal layout cues, yet directly fusing imperfect geometry into appearance representations can propagate structural artifacts. This sole first-author manuscript explores a decoupled geometry-conditioned restoration framework currently under double-blind review at ICLR 2027 (initial review scores: 3/3/2, avg. 2.67/4.0, ~Top 20%–25%). Exact method naming, architectural modules, and detailed benchmark tables are intentionally abstracted until review concludes.",
+    "headline": "High-Level Conceptual Overview (Anonymized)",
+    "figure": "assets/publications/iclr2027-anonymous-restoration.svg",
+    "figureCaption": "Conceptual illustration of the geometry-guided visual restoration paradigm (specific title, modules, and figures anonymized for ICLR 2027 double-blind review).",
+    "steps": [
+      {
+        "title": "Decoupled Structural Conditioning",
+        "text": "Separates visual appearance modeling from auxiliary geometric priors so noisy boundaries guide feature interaction without directly corrupting texture synthesis."
+      },
+      {
+        "title": "Adaptive Multi-Scale Restoration",
+        "text": "Combines global nonlocal context aggregation with multi-scale frequency/detail refinement to preserve coherent scene layout alongside fine visual textures."
+      },
+      {
+        "title": "Perturbation Robustness & Evaluation",
+        "text": "Validated across diverse natural and remote-sensing degradation scenarios as well as controlled geometric perturbation tests; full quantitative results will be released upon acceptance."
+      }
+    ],
+    "method": "Led the entire research lifecycle independently as sole first author—spanning problem formulation, compact network architecture design, multi-GPU training, controlled ablation analysis, and manuscript writing. Under ICLR 2027's 1–4 rating scale, the manuscript received review scores of 3/3/2 (average 2.67/4.0, placing roughly within the Top 20%–25% of submissions).",
+    "labels": {
+      "idea": "Research Direction",
+      "method": "Double-Blind Summary"
+    }
+  },
+  "cvpr2027-onestep-restoration": {
+    "template": "narrative",
+    "abstractExpanded": false,
+    "blendFigureBackground": false,
+    "name": "Anonymous Manuscript · CVPR 2027",
+    "category": "COMPUTER VISION · CO-FIRST AUTHOR (ADVISOR 1ST, 2ND LISTED) · UNDER REVIEW",
+    "takeaway": "Factorize global degradation severity and localized spatial adaptivity outside a pretrained generative prior for single-step real-world restoration.",
+    "intro": "Pretrained latent generative models offer strong visual priors for single-step image restoration, yet their scalar conditioning interface cannot simultaneously capture cross-image severity and spatially non-uniform scene degradation. This co-first-author manuscript (advisor 1st, Jianyu Zhao 2nd listed) under review at CVPR 2027 separates per-image scheduling from external spatial latent modulation while keeping the pretrained interface untouched. Specific naming, equations, figures, and benchmark numbers are withheld during double-blind review.",
+    "headline": "High-Level Conceptual Overview (Anonymized)",
+    "figure": "assets/publications/cvpr2027-anonymous-diffusion.svg",
+    "figureCaption": "Conceptual illustration of the spatially adaptive one-step generative restoration framework (specific title, modules, and figures anonymized for CVPR 2027 double-blind review).",
+    "steps": [
+      {
+        "title": "Per-Image Adaptive Scheduling",
+        "text": "Estimates scene-dependent restoration strength automatically from visual and geometric cues to query a pretrained generative backbone at an input-adaptive conditioning level."
+      },
+      {
+        "title": "External Spatial Residual Modulation",
+        "text": "Redistributes the predicted one-step latent residual across spatial regions without altering the pretrained scalar-time backbone interface or requiring multi-step sampling."
+      },
+      {
+        "title": "Real-World Generalization & Downstream Utility",
+        "text": "Demonstrates consistent perceptual, cross-domain generalization, and downstream object recognition gains across real-world benchmarks; full details will be released upon acceptance."
+      }
+    ],
+    "method": "Contributed as co-first author (advisor listed 1st, Jianyu Zhao listed 2nd) on methodological formulation, lightweight conditioning design, parameter-efficient generative prior adaptation, cross-domain evaluation, and ablation analysis. Currently under double-blind review at CVPR 2027.",
+    "labels": {
+      "idea": "Research Direction",
+      "method": "Double-Blind Summary"
+    }
+  }
+}

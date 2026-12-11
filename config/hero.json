@@ -1,0 +1,60 @@
+{
+  "name": "Jianyu Zhao",
+  "title": "Undergraduate · HEBUT (Project 211)",
+  "profileImage": "assets/profile-photo.jpg",
+  "brandLogo": "assets/brand-logo.svg",
+  "descriptions": [
+    {
+      "icon": "graduation",
+      "text": "HEBUT (211) · Comp. 1/136 · GPA 2/136"
+    },
+    {
+      "icon": "sparkles",
+      "text": "Tsinghua SIGS (2026.10–Present)"
+    },
+    {
+      "icon": "sparkles",
+      "text": "Ex-Intern @ PKU (2026.04–2026.08)"
+    },
+    {
+      "icon": "openai",
+      "text": "Video Gen, Spatial AI & GUI RSI"
+    }
+  ],
+  "primaryLinks": [
+    {
+      "label": "Curriculum Vitae",
+      "asset": "assets/Jianyu-Zhao-CV.pdf",
+      "preview": "pdf"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/blackkingahah"
+    }
+  ],
+  "contacts": [
+    {
+      "icon": "email",
+      "label": "Email",
+      "value": "insist9zjy666@outlook.com",
+      "href": "mailto:insist9zjy666@outlook.com"
+    },
+    {
+      "icon": "wechat",
+      "label": "WeChat",
+      "value": "insist9zjy"
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:insist9zjy666@outlook.com"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/blackkingahah"
+    }
+  ]
+}

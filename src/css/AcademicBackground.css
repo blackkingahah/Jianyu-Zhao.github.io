@@ -1,0 +1,252 @@
+.academic-section { margin: 1rem 0; scroll-margin-top: 80px; text-align: left; }
+.academic-section > .card-title { margin: 0 0 .3rem; line-height: 1.15; }
+.academic-list { list-style: none; padding: 0; margin: 0; }
+.academic-details { min-width: 0; }
+.academic-item-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
+.academic-item-heading h3 { margin: 0; color: #30323b; font-size: .98rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.academic-section .academic-subtitle { margin: .3rem 0 0; color: #626775; font-size: .85rem; line-height: 1.6; text-align: left; }
+.academic-section .academic-description { margin: .45rem 0 0; color: #737783; font-size: .8rem; line-height: 1.7; text-align: left; }
+
+/* School emblem and a two-line record; no parallel cards or oversized dates. */
+.education-path { display: grid; gap: .55rem; }
+.education-path .academic-item { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 0 .8rem; align-items: start; padding: .85rem .95rem; border: 1px solid #e7e8f0; border-radius: 8px; background: #fff; }
+.school-emblem { display: grid; place-items: center; width: 36px; height: 36px; color: var(--theme-color-soft); }
+.school-emblem svg { width: 22px; height: 22px; stroke-width: 1.35; }
+.school-emblem-img { display: block; width: 34px; height: 34px; object-fit: contain; border-radius: 50%; }
+.education-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-top: .2rem; }
+.education-degree { color: var(--theme-text-color); font-size: .85rem; line-height: 1.5; }
+.education-period { color: #797d88; font-size: .74rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.academic-location { grid-column: 2; color: #797d88; font-size: .75rem; margin-top: .3rem; }
+
+/* Compact honors rows align with the education text without adding card chrome. */
+.awards-list { display: grid; gap: 0; padding: .1rem .9rem; }
+.awards-list .academic-item { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; gap: .75rem; align-items: start; padding: .5rem 0; }
+.honor-emblem { display: grid; place-items: center; width: 28px; height: 24px; color: var(--theme-color-soft); }
+.honor-emblem svg { width: 17px; height: 17px; stroke-width: 1.4; fill: none; }
+.awards-list .academic-item-heading h3 { font-size: .9rem; font-weight: 500; line-height: 1.55; }
+.award-year { padding-top: .15rem; font-size: .74rem; color: #797d88; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.awards-list .academic-subtitle { font-size: .8rem; }
+
+.award-cert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .15rem .52rem;
+  border: 1px solid #d8dceb;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--theme-text-color);
+  font-family: inherit;
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.award-cert-btn:hover {
+  border-color: var(--theme-color-border);
+  background: var(--theme-color-surface-soft);
+  transform: translateY(-1px);
+}
+.award-cert-btn:focus-visible { outline: 2px solid var(--theme-color-border); outline-offset: 2px; }
+.award-cert-btn::before { content: none; }
+
+/* Certificate gallery */
+.certificate-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: .95rem;
+}
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid #e7e8f0;
+  border-radius: 10px;
+  background: #fcfcfd;
+  overflow: hidden;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.certificate-card::before { content: none; }
+.certificate-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--theme-color-border);
+  box-shadow: 0 8px 20px rgba(88, 96, 155, 0.12);
+}
+.certificate-card:focus-visible { outline: 2px solid var(--theme-color-border); outline-offset: 2px; }
+.certificate-thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 8px;
+  box-sizing: border-box;
+  background: #f1f3f8;
+  overflow: hidden;
+}
+.certificate-thumb-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+  transition: transform .25s ease;
+}
+.certificate-card:hover .certificate-thumb-frame img { transform: scale(1.03); }
+.certificate-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .55rem .7rem .65rem;
+}
+.certificate-card-title {
+  color: #293042;
+  font-size: .74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.certificate-card-year {
+  color: #797d88;
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lightbox modal */
+.certificate-modal {
+  box-sizing: border-box;
+  width: min(920px, calc(100vw - 36px));
+  max-width: none;
+  max-height: min(860px, 90dvh);
+  padding: 0;
+  margin: auto;
+  border: 1px solid #e4e6f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #242424;
+  box-shadow: 0 24px 80px rgba(25, 28, 48, 0.24);
+  overflow: hidden;
+}
+.certificate-modal::backdrop {
+  background: rgba(24, 27, 42, 0.45);
+  backdrop-filter: blur(5px);
+}
+.certificate-modal-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: min(860px, 90dvh);
+}
+.certificate-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eceef5;
+}
+.certificate-modal-heading { min-width: 0; }
+.certificate-modal-heading h3 {
+  margin: 0;
+  color: #242736;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.certificate-modal-heading p {
+  margin: 2px 0 0;
+  color: #707587;
+  font-size: .76rem;
+}
+.certificate-modal-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.certificate-modal-controls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e2e5f0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--theme-text-color);
+  cursor: pointer;
+}
+.certificate-modal-controls button::before { content: none; }
+.certificate-modal-controls button:hover { background: var(--theme-color-surface); }
+.certificate-modal-count {
+  font-size: .76rem;
+  color: #707587;
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+}
+.certificate-modal-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 18px 22px;
+  background: #f5f6fa;
+  overflow: auto;
+}
+.certificate-modal-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 68dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(24, 28, 48, 0.14);
+}
+.certificate-modal-caption {
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid #eceef5;
+  color: #626775;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] .education-path .academic-item,
+:root[data-theme="dark"] .certificate-card { background: var(--theme-surface-soft); border-color: var(--theme-surface-strong); }
+:root[data-theme="dark"] .school-emblem-img { background: rgba(255, 255, 255, 0.92); padding: 2px; box-sizing: border-box; }
+:root[data-theme="dark"] .certificate-thumb-frame { background: var(--theme-surface); }
+:root[data-theme="dark"] .academic-item-heading h3,
+:root[data-theme="dark"] .certificate-card-title { color: var(--page-text); }
+:root[data-theme="dark"] :is(.academic-subtitle, .academic-description, .education-period, .academic-location, .award-year, .certificate-card-year) { color: var(--page-muted); }
+:root[data-theme="dark"] .award-cert-btn { background: var(--theme-surface-soft); border-color: var(--theme-border); }
+:root[data-theme="dark"] .award-cert-btn:hover { background: var(--theme-surface-strong); }
+:root[data-theme="dark"] .certificate-modal { background: var(--page-bg); border-color: var(--theme-border); color: var(--page-text); }
+:root[data-theme="dark"] .certificate-modal-toolbar,
+:root[data-theme="dark"] .certificate-modal-caption { border-color: var(--theme-border); }
+:root[data-theme="dark"] .certificate-modal-heading h3 { color: var(--page-text); }
+:root[data-theme="dark"] :is(.certificate-modal-heading p, .certificate-modal-count, .certificate-modal-caption) { color: var(--page-muted); }
+:root[data-theme="dark"] .certificate-modal-controls button { background: var(--theme-surface-soft); border-color: var(--theme-border); }
+:root[data-theme="dark"] .certificate-modal-stage { background: var(--theme-surface); }
+
+@media (max-width: 1100px) {
+  .certificate-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .education-path .academic-item { grid-template-columns: 24px minmax(0,1fr); gap: .6rem; padding: .75rem; }
+  .school-emblem { width: 24px; height: 26px; }
+  .school-emblem svg { width: 20px; height: 20px; }
+  .education-meta { gap: .2rem .6rem; }
+  .awards-list { padding-inline: .75rem; }
+  .awards-list .academic-item { grid-template-columns: 24px minmax(0,1fr) auto; gap: .6rem; padding: .5rem 0; }
+  .honor-emblem { width: 24px; }
+  .certificate-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+}

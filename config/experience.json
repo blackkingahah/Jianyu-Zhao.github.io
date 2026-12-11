@@ -1,0 +1,61 @@
+[
+  {
+    "organization": "Tsinghua Shenzhen International Graduate School (Tsinghua University)",
+    "logo": "assets/tsinghua-seal.png",
+    "period": "2026.10 — Present",
+    "location": "Shenzhen, China",
+    "role": "Research Intern · Controllable Video Generation & GUI Agent RSI",
+    "details": [
+      {
+        "label": "Controllable Video Generation:",
+        "text": "Researching fine-grained controllable video generation models, focusing on spatial-temporal consistency and condition-guided video synthesis."
+      },
+      {
+        "label": "GUI Agent RSI:",
+        "text": "Exploring GUI Agent Recursive Self-Improvement (RSI) for autonomous perception, action planning, and iterative self-evolution in interactive environments."
+      }
+    ]
+  },
+  {
+    "organization": "School of Computer Science, Peking University",
+    "logo": "assets/pku-seal.svg",
+    "period": "2026.04 — 2026.08",
+    "location": "Beijing, China",
+    "role": "Research Intern · Embodied AI & Spatial Intelligence",
+    "details": [
+      {
+        "label": "Topic:",
+        "text": "Cross-View Object Consistency in Spatial Intelligence from Sparse Images — addressing cross-view object drift and inconsistent instance segmentation in real-world sparse robotic scene generation."
+      },
+      {
+        "label": "Method:",
+        "text": "Adapted Wan2.1/2.2 world-model backbones for streaming camera-controlled generation with contrastive learning; unprojected 2D views into 3D point clouds via camera poses and depth, jointly performing rendering, world-model completion, and instance segmentation."
+      },
+      {
+        "label": "Outcome:",
+        "text": "Achieved unbounded camera trajectory exploration with consistent object locking from sparse photos on benchmarks including RealEstate5k, matching full-frame world models."
+      }
+    ]
+  },
+  {
+    "organization": "Hebei University of Technology (HEBUT · Project 211)",
+    "logo": "assets/hebut-seal.png",
+    "period": "2024.09 — Present",
+    "location": "Tianjin, China",
+    "role": "Undergraduate Researcher · Electronic Information Engineering",
+    "details": [
+      {
+        "label": "Computer Vision:",
+        "text": "Led a sole first-author geometry-guided visual restoration manuscript (ICLR 2027 under review; scores 3/3/2, avg. 2.67/4.0, ~Top 20%–25%) and co-first-authored (advisor 1st, 2nd listed) a one-step generative visual restoration manuscript (CVPR 2027 under review); titles and technical specifics anonymized for double-blind review."
+      },
+      {
+        "label": "Competitions & Awards:",
+        "text": "Won Hebei Provincial Special Prize in the 15th \"Challenge Cup\" Competition, National Second Prize in the 2025 CUMCM Mathematical Modeling Contest (team leader), and Hebei Provincial Second Prize in the Chinese Collegiate Computing Competition."
+      },
+      {
+        "label": "Academic & Engineering:",
+        "text": "Comprehensive Rank 1/136 and GPA Rank 2/136 (Top 1.5%, GPA 3.96/4.0, 132 credits); experienced in multi-GPU cluster training, STM32 microcontroller systems, and publication-grade visualization with Origin and Visio."
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "paragraphs": [
+    [
+      { "text": "Hi, I'm " },
+      { "text": "Jianyu Zhao (赵健宇)", "strong": true },
+      { "text": ", an undergraduate student in Electronic Information Engineering at " },
+      { "text": "Hebei University of Technology (HEBUT, Project 211)", "strong": true },
+      { "text": ", with " },
+      { "text": "Comprehensive Rank 1 / 136 and GPA Rank 2 / 136 (Top 1.5%, GPA 3.96/4.0)", "strong": true },
+      { "text": ". My research interests span " },
+      { "text": "controllable video generation, GUI Agent RSI, embodied AI & spatial intelligence, and computer vision", "strong": true },
+      { "text": "." }
+    ],
+    [
+      { "text": "Since October 2026 (2026.10 – Present), I have been a " },
+      { "text": "Research Intern at Tsinghua Shenzhen International Graduate School (Tsinghua SIGS)", "strong": true },
+      { "text": ", working on controllable video generation and GUI Agent RSI. Previously (2026.04 – 2026.08), I completed a research internship at the " },
+      { "text": "School of Computer Science, Peking University (PKU)", "strong": true },
+      { "text": ", building camera-controlled streaming world models for cross-view object consistency from sparse imagery. In computer vision, I led an anonymized sole first-author visual restoration manuscript under review at " },
+      { "text": "ICLR 2027 (review scores 3/3/2, avg. 2.67/4.0, ~Top 20%–25%)", "strong": true },
+      { "text": " and co-first-authored (advisor 1st, 2nd listed) an anonymized one-step generative visual restoration manuscript under review at " },
+      { "text": "CVPR 2027", "strong": true },
+      { "text": " (titles and technical specifics withheld for double-blind review). Beyond research, I won the 15th \"Challenge Cup\" Hebei Provincial Special Prize and the 2025 CUMCM National Second Prize." }
+    ]
+  ],
+  "quote": {
+    "text": "What I cannot create, I do not understand.",
+    "author": "Richard P. Feynman"
+  }
+}

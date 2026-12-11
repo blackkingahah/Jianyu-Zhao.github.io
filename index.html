@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="%SITE_LANGUAGE%">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set the page palette before the stylesheet and React render the first frame.
+      {
+        let mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try {
+          const saved = localStorage.getItem("anleeno-color-mode");
+          if (saved === "dark" || saved === "light") mode = saved;
+        } catch { /* Storage can be disabled in private browsing. */ }
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <title>%SITE_TITLE%</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

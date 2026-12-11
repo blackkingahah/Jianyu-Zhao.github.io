@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "title": "Hebei Provincial Special Prize — 15th \"Challenge Cup\" Entrepreneurship Competition",
+      "organization": "CYLC Hebei Committee & Hebei Dept. of Education (第十五届“挑战杯”河北省大学生创业计划竞赛特等奖)",
+      "year": "2026.07",
+      "description": "Project: Tanwei Zhijian — Multimodal Micro-Reliability Evaluator for Electrical Contact Materials (《探微智检——电触头材料微观可靠性多模态评估专家》).",
+      "certificate": "assets/certificates/challenge-cup-2026-special.jpg"
+    },
+    {
+      "title": "National Second Prize — China Undergraduate Mathematical Contest in Modeling (CUMCM)",
+      "organization": "China Society for Industrial and Applied Mathematics · Higher Education Press Cup (高教社杯全国大学生数学建模竞赛本科组二等奖)",
+      "year": "2025.11",
+      "description": "Team leader (1st listed student: Jianyu Zhao); awarded in the Undergraduate Division.",
+      "certificate": "assets/certificates/cumcm-2025-national-2nd.jpg"
+    },
+    {
+      "title": "Hebei Provincial Second Prize — Chinese Collegiate Computing Competition",
+      "organization": "Chinese Collegiate Computing Competition (中国大学生计算机设计大赛河北赛区二等奖)",
+      "year": "2025"
+    },
+    {
+      "title": "University First-Class Scholarship",
+      "organization": "Hebei University of Technology",
+      "year": "2025",
+      "description": "Comprehensive Rank 1 / 136 and GPA Rank 2 / 136 (Top 1.5%, GPA 3.96 / 4.0)."
+    },
+    {
+      "title": "University Merit Student (校级三好学生)",
+      "organization": "Hebei University of Technology",
+      "year": "2025"
+    }
+  ]
+}
