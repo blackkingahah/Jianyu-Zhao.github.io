@@ -44,10 +44,58 @@
     overflow: hidden;
 }
 
+.news-scroll-wrap {
+    position: relative;
+}
+
+.news-scroll-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 8px;
+    bottom: 0;
+    height: 24px;
+    background: linear-gradient(to bottom, rgba(252, 252, 253, 0), #fcfcfd 92%);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.news-box.is-expanded .news-scroll-wrap::after,
+.news-box.is-at-bottom .news-scroll-wrap::after {
+    opacity: 0;
+}
+
 .news-list {
     margin: 0;
     padding: 6px 14px;
     list-style: none;
+    max-height: 7.8rem;
+    overflow-y: auto;
+    transition: max-height 0.28s ease;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--theme-color) 55%, transparent) transparent;
+}
+
+.news-box.is-expanded .news-list {
+    max-height: min(36rem, 65vh);
+    overflow-y: auto;
+}
+
+.news-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.news-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--theme-color) 52%, transparent);
+}
+
+.news-list::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--theme-color) 80%, transparent);
 }
 
 .news-list li {
@@ -128,6 +176,10 @@ a.news-ref:hover {
 :root[data-theme="dark"] .news-box {
     background-color: var(--theme-surface-soft);
     border-color: var(--theme-surface-strong);
+}
+
+:root[data-theme="dark"] .news-scroll-wrap::after {
+    background: linear-gradient(to bottom, transparent, var(--theme-surface-soft) 92%);
 }
 
 :root[data-theme="dark"] .news-list li { border-color: var(--theme-border); }

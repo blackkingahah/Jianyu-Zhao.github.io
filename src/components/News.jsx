@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import "../css/News.css";
 import { newsItems } from "../siteConfig";
 
-const INITIAL_VISIBLE = 3;
+const COMPACT_THRESHOLD = 2;
 
 function NewsSegment({ segment }) {
   if (segment.href) {
@@ -15,51 +15,77 @@ function NewsSegment({ segment }) {
 
 export default function News() {
   const [expanded, setExpanded] = useState(false);
-  const hasMore = newsItems.length > INITIAL_VISIBLE;
-  const visibleItems = expanded || !hasMore ? newsItems : newsItems.slice(0, INITIAL_VISIBLE);
-  const hiddenCount = newsItems.length - INITIAL_VISIBLE;
+  const [atBottom, setAtBottom] = useState(false);
+  const listRef = useRef(null);
+  const canToggle = newsItems.length > COMPACT_THRESHOLD;
+
+  const handleToggle = () => {
+    setExpanded((prev) => {
+      const next = !prev;
+      if (!next && listRef.current) {
+        listRef.current.scrollTo({ top: 0, behavior: "smooth" });
+        setAtBottom(false);
+      }
+      return next;
+    });
+  };
+
+  const handleScroll = (event) => {
+    const el = event.currentTarget;
+    const reachedBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+    if (reachedBottom !== atBottom) {
+      setAtBottom(reachedBottom);
+    }
+  };
 
   return (
     <section className="News" id="news">
       <div className="news-header">
         <div className="card-title">News</div>
-        {hasMore && (
+        {canToggle && (
           <button
             type="button"
             className="news-toggle-btn"
             aria-expanded={expanded}
             aria-controls="news-list-items"
-            onClick={() => setExpanded((v) => !v)}
+            onClick={handleToggle}
           >
-            <span>{expanded ? "Collapse" : `Show all (${newsItems.length})`}</span>
+            <span>{expanded ? "Collapse" : `Expand all (${newsItems.length})`}</span>
             {expanded ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
           </button>
         )}
       </div>
 
-      <div className={`news-box${expanded ? " is-expanded" : ""}`}>
-        <ul className="news-list" id="news-list-items">
-          {visibleItems.map((item, idx) => (
-            <li key={`${item.date}-${idx}`}>
-              <div className="news-time">{item.date}</div>
-              <div className="news-content">
-                {item.segments.map((segment, index) => (
-                  <NewsSegment segment={segment} key={`${item.date}-${index}`} />
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
+      <div className={`news-box${expanded ? " is-expanded" : ""}${atBottom ? " is-at-bottom" : ""}`}>
+        <div className="news-scroll-wrap">
+          <ul
+            ref={listRef}
+            className="news-list"
+            id="news-list-items"
+            onScroll={handleScroll}
+          >
+            {newsItems.map((item, idx) => (
+              <li key={`${item.date}-${idx}`}>
+                <div className="news-time">{item.date}</div>
+                <div className="news-content">
+                  {item.segments.map((segment, index) => (
+                    <NewsSegment segment={segment} key={`${item.date}-${index}`} />
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {hasMore && (
+        {canToggle && (
           <button
             type="button"
             className="news-footer-toggle"
             aria-expanded={expanded}
             aria-controls="news-list-items"
-            onClick={() => setExpanded((v) => !v)}
+            onClick={handleToggle}
           >
-            <span>{expanded ? "Show fewer updates" : `Expand ${hiddenCount} earlier updates`}</span>
+            <span>{expanded ? "Collapse to compact box" : `Scroll inside or expand all ${newsItems.length} updates`}</span>
             {expanded ? <ChevronUp size={13} aria-hidden="true" /> : <ChevronDown size={13} aria-hidden="true" />}
           </button>
         )}
