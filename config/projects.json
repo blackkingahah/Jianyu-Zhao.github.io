@@ -1,11 +1,49 @@
 [
   {
     "title": "Streaming Camera-Controlled 3D World Model for Cross-View Consistency",
-    "image": "assets/projects/embodied-world.svg",
-    "meta": "Embodied AI",
-    "text": "Built atop Wan2.1/2.2 with contrastive learning, this streaming spatial world model unprojects sparse 2D photos into 3D point clouds via camera poses and depth, jointly performing rendering, completion, and instance segmentation for unbounded object-locked camera trajectories on RealEstate5k.",
-    "note": "Research internship project at School of Computer Science, Peking University (2026.04 – 2026.08).",
-    "action": "github"
+    "image": "assets/projects/pku-gen-f1.jpg",
+    "video": "assets/projects/pku-world-completion.mp4",
+    "featured": true,
+    "meta": "Embodied AI · Peking University",
+    "text": "Built atop Wan2.1/2.2 with contrastive learning, this streaming spatial world model unprojects sparse 2D views into 3D point clouds via camera poses and depth, jointly performing rendering, generative completion, and instance segmentation for unbounded, object-locked camera trajectories on RealEstate5k.",
+    "note": "Research internship at School of Computer Science, Peking University (2026.04 – 2026.08). Paired videos below show the exact same 81-frame camera trajectory: sparse 3D point-cloud render (left) vs. streaming world-model completion (right).",
+    "action": "demo",
+    "demos": [
+      {
+        "badge": "INPUT · 3D UNPROJECTION",
+        "label": "Sparse 3D Point-Cloud Render",
+        "caption": "2D views unprojected into 3D point clouds along a novel camera trajectory (black regions mark unobserved occlusions).",
+        "video": "assets/projects/pku-world-pointcloud.mp4",
+        "poster": "assets/projects/pku-pc-f1.jpg"
+      },
+      {
+        "badge": "OUTPUT · WORLD MODEL",
+        "label": "Streaming World-Model Completion",
+        "caption": "Wan2.1/2.2 camera-controlled streaming generation seamlessly completes occluded regions while preserving cross-view object consistency.",
+        "video": "assets/projects/pku-world-completion.mp4",
+        "poster": "assets/projects/pku-gen-f1.jpg"
+      }
+    ],
+    "keyframes": [
+      {
+        "label": "t = 0.5s · Entry & Sofa",
+        "caption": "Completes occluded left furniture and wall artwork from sparse double-door point-cloud observations.",
+        "inputImage": "assets/projects/pku-pc-f1.jpg",
+        "outputImage": "assets/projects/pku-gen-f1.jpg"
+      },
+      {
+        "label": "t = 2.5s · Mid-Room Sweep",
+        "caption": "Maintains consistent bed geometry, doorway framing, and floor layout across a wide camera rotation.",
+        "inputImage": "assets/projects/pku-pc-f2.jpg",
+        "outputImage": "assets/projects/pku-gen-f2.jpg"
+      },
+      {
+        "label": "t = 4.3s · Window & Bed",
+        "caption": "Eliminates severe foreground point-cloud holes and disocclusion streaks while keeping room structure locked.",
+        "inputImage": "assets/projects/pku-pc-f3.jpg",
+        "outputImage": "assets/projects/pku-gen-f3.jpg"
+      }
+    ]
   },
   {
     "title": "Geometry-Guided & One-Step Generative Visual Restoration (Anonymized)",

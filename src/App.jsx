@@ -49,9 +49,9 @@ function App() {
                         <About />
                         <News />
                         <Publications />
+                        <Projects />
                         <Experience />
                         <AcademicBackground />
-                        <Projects />
                     </div>
                 </div>
             </div>

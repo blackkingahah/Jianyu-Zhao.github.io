@@ -17,10 +17,10 @@ const NAV = [
   { id: "about", label: "About", icon: UserRound },
   { id: "news", label: "News", icon: Newspaper },
   { id: "publications", label: "Publications", icon: BookOpen },
+  { id: "projects", label: "Projects", icon: FolderKanban },
   { id: "experience", label: "Experience", icon: BriefcaseBusiness },
   ...(isSectionVisible(education) ? [{ id: "education", label: "Education", icon: GraduationCap }] : []),
   ...(isSectionVisible(awards) ? [{ id: "awards", label: "Awards", icon: Award }] : []),
-  { id: "projects", label: "Projects", icon: FolderKanban },
   ...(isDailyPapersVisible(recommendations) ? [{ id: "daily-papers", label: "Trends", icon: DailyPaperIcon }] : []),
 ];
 

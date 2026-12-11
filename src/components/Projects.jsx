@@ -1,6 +1,6 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "../css/Projects.css";
-import { Cpu, ScanEye, Smartphone } from "lucide-react";
+import { Cpu, Maximize2, Pause, Play, RotateCcw, ScanEye, Smartphone, X } from "lucide-react";
 import { BsStars } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
 import { SiHuggingface } from "react-icons/si";
@@ -8,6 +8,7 @@ import { TbPhotoSearch } from "react-icons/tb";
 import { projects } from "../siteConfig";
 import DailyPapers from "./DailyPapers";
 import useNearViewport from "../hooks/useNearViewport";
+import { useModalDialog } from "../hooks/useModalDialog";
 
 const actionDetails = {
   app: { label: "App", Icon: Smartphone },
@@ -18,7 +19,9 @@ const actionDetails = {
 const metaIcons = {
   XR: BsStars,
   "Embodied AI": BsStars,
+  "Embodied AI · Peking University": BsStars,
   "Computer Vision": ScanEye,
+  "ICLR 2027 · CVPR 2027": ScanEye,
   "Engineering & AI": Cpu,
   "Intelligent Transportation": ScanEye,
   "Object Recommendation": TbPhotoSearch,
@@ -43,10 +46,24 @@ function ProjectMedia({ project }) {
 
   if (project.video) {
     return (
-      <div className={`project-video-shell ${isPlaying ? "is-playing" : ""}`}
-        onMouseEnter={playVideo} onMouseLeave={resetVideo} onFocus={playVideo} onBlur={resetVideo}>
-        <video ref={videoRef} className="project-media" src={project.video} muted loop playsInline
-          preload="none" onPlaying={() => setIsPlaying(true)} aria-label={`${project.title} preview`} />
+      <div
+        className={`project-video-shell ${isPlaying ? "is-playing" : ""}`}
+        onMouseEnter={playVideo}
+        onMouseLeave={resetVideo}
+        onFocus={playVideo}
+        onBlur={resetVideo}
+      >
+        <video
+          ref={videoRef}
+          className="project-media"
+          src={project.video}
+          muted
+          loop
+          playsInline
+          preload="none"
+          onPlaying={() => setIsPlaying(true)}
+          aria-label={`${project.title} preview`}
+        />
         <img className="project-video-poster" src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />
       </div>
     );
@@ -59,17 +76,24 @@ function ProjectMediaFrame({ project }) {
   const [ref, visible] = useNearViewport();
   return (
     <div className="project-media-frame" ref={ref}>
-      {visible && <>
-        <img className="project-media-backdrop" src={project.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <ProjectMedia project={project} />
-      </>}
+      {visible && (
+        <>
+          <img className="project-media-backdrop" src={project.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <ProjectMedia project={project} />
+        </>
+      )}
     </div>
   );
 }
 
 function ProjectAction({ project }) {
   const { label, Icon } = actionDetails[project.action];
-  const content = <><Icon size={14} aria-hidden="true" /><span>{label}</span></>;
+  const content = (
+    <>
+      <Icon size={14} aria-hidden="true" />
+      <span>{label}</span>
+    </>
+  );
 
   if (!project.link) {
     return <span className="project-link is-disabled" aria-disabled="true">{content}</span>;
@@ -79,39 +103,284 @@ function ProjectAction({ project }) {
 }
 
 function ProjectMeta({ meta }) {
-  const Icon = metaIcons[meta];
-
+  const Icon = metaIcons[meta] || BsStars;
   return (
     <span className="project-meta">
-      {Icon && <Icon aria-hidden="true" />}
+      <Icon aria-hidden="true" />
       <span>{meta}</span>
     </span>
   );
 }
 
+function DemoLightbox({ modal, onClose }) {
+  const dialogRef = useRef(null);
+  useModalDialog(dialogRef);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="project-lightbox"
+      aria-label={modal.title}
+      onCancel={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div className="project-lightbox-head">
+        <div>
+          <span className="project-lightbox-eyebrow">{modal.eyebrow}</span>
+          <h4>{modal.title}</h4>
+        </div>
+        <button type="button" className="project-lightbox-close" aria-label="Close preview" onClick={onClose}>
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      {modal.kind === "videos" ? (
+        <div className="project-lightbox-grid">
+          {modal.demos.map((demo) => (
+            <figure className="project-lightbox-panel" key={demo.label}>
+              <div className="project-lightbox-stage">
+                {demo.badge && <span className="demo-stage-badge">{demo.badge}</span>}
+                <video src={demo.video} poster={demo.poster} controls autoPlay muted loop playsInline />
+              </div>
+              <figcaption>
+                <strong>{demo.label}</strong>
+                {demo.caption && <span>{demo.caption}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div className="project-lightbox-grid">
+          <figure className="project-lightbox-panel">
+            <div className="project-lightbox-stage">
+              <span className="demo-stage-badge">INPUT · 3D POINT CLOUD</span>
+              <img src={modal.keyframe.inputImage} alt={`${modal.keyframe.label} — 3D point-cloud input`} />
+            </div>
+            <figcaption>
+              <strong>Sparse 3D Point-Cloud Render</strong>
+              <span>Unprojected 2D views showing occluded black regions along the camera trajectory.</span>
+            </figcaption>
+          </figure>
+          <figure className="project-lightbox-panel">
+            <div className="project-lightbox-stage">
+              <span className="demo-stage-badge is-output">OUTPUT · WORLD MODEL</span>
+              <img src={modal.keyframe.outputImage} alt={`${modal.keyframe.label} — world-model completion`} />
+            </div>
+            <figcaption>
+              <strong>Streaming World-Model Completion</strong>
+              <span>{modal.keyframe.caption}</span>
+            </figcaption>
+          </figure>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+function FeaturedDemoProject({ project, onOpenModal }) {
+  const stageRef = useRef(null);
+  const videoRefs = useRef([]);
+  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setInView(visible);
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const videos = videoRefs.current.filter(Boolean);
+    if (!videos.length) return;
+    if (inView && !reduced) {
+      Promise.all(videos.map((v) => v.play().catch(() => {}))).then(() => {
+        setPlaying(videos.some((v) => !v.paused));
+      });
+    } else {
+      videos.forEach((v) => v.pause());
+      setPlaying(false);
+    }
+  }, [inView]);
+
+  const togglePlay = () => {
+    const videos = videoRefs.current.filter(Boolean);
+    if (!videos.length) return;
+    if (playing) {
+      videos.forEach((v) => v.pause());
+      setPlaying(false);
+    } else {
+      const anchor = videos[0].currentTime;
+      videos.forEach((v) => {
+        if (Math.abs(v.currentTime - anchor) > 0.12) v.currentTime = anchor;
+      });
+      Promise.all(videos.map((v) => v.play().catch(() => {}))).then(() => setPlaying(true));
+    }
+  };
+
+  const restartSynced = () => {
+    const videos = videoRefs.current.filter(Boolean);
+    videos.forEach((v) => {
+      v.currentTime = 0;
+    });
+    Promise.all(videos.map((v) => v.play().catch(() => {}))).then(() => setPlaying(true));
+  };
+
+  return (
+    <article className="featured-project-card" ref={stageRef}>
+      <div className="featured-project-head">
+        <div className="featured-project-title-block">
+          <ProjectMeta meta={project.meta} />
+          <h3>{project.title}</h3>
+        </div>
+        <div className="featured-demo-controls" aria-label="Synchronized demo video controls">
+          <button type="button" className="demo-ctrl-btn" onClick={togglePlay}>
+            {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+            <span>{playing ? "Pause" : "Play"}</span>
+          </button>
+          <button type="button" className="demo-ctrl-btn" onClick={restartSynced} title="Restart both videos in sync">
+            <RotateCcw size={13} aria-hidden="true" />
+            <span>Sync</span>
+          </button>
+          <button
+            type="button"
+            className="demo-ctrl-btn is-accent"
+            aria-haspopup="dialog"
+            onClick={() => onOpenModal({
+              kind: "videos",
+              eyebrow: "PEKING UNIVERSITY · SYNCHRONIZED 81-FRAME CAMERA TRAJECTORY",
+              title: project.title,
+              demos: project.demos,
+            })}
+          >
+            <Maximize2 size={13} aria-hidden="true" />
+            <span>Full View</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Side-by-Side Synchronized Real Demo Videos */}
+      <div className="featured-demo-videos">
+        {project.demos.map((demo, idx) => (
+          <figure className="featured-demo-pane" key={demo.label}>
+            <div className="featured-video-stage">
+              {demo.badge && (
+                <span className={`demo-stage-badge${idx === 1 ? " is-output" : ""}`}>{demo.badge}</span>
+              )}
+              <video
+                ref={(el) => { videoRefs.current[idx] = el; }}
+                src={demo.video}
+                poster={demo.poster}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={`${demo.label} — ${project.title}`}
+              />
+            </div>
+            <figcaption>
+              <strong>{demo.label}</strong>
+              {demo.caption && <span>{demo.caption}</span>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {/* Synchronized Keyframe Visual Comparison Strip */}
+      {Array.isArray(project.keyframes) && project.keyframes.length > 0 && (
+        <div className="featured-keyframes-block">
+          <div className="featured-keyframes-header">
+            <span>TRAJECTORY KEYFRAME COMPARISONS (3D POINT CLOUD → WORLD-MODEL COMPLETION)</span>
+            <small>Click any pair to inspect full-resolution frames</small>
+          </div>
+          <div className="featured-keyframes-grid">
+            {project.keyframes.map((kf) => (
+              <button
+                type="button"
+                key={kf.label}
+                className="keyframe-pair-card"
+                aria-haspopup="dialog"
+                onClick={() => onOpenModal({
+                  kind: "keyframe",
+                  eyebrow: `KEYFRAME COMPARISON · ${kf.label.toUpperCase()}`,
+                  title: project.title,
+                  keyframe: kf,
+                })}
+              >
+                <div className="keyframe-pair-images">
+                  <div className="keyframe-thumb">
+                    <img src={kf.inputImage} alt={`${kf.label} input point cloud`} loading="lazy" decoding="async" />
+                    <span>Input</span>
+                  </div>
+                  <div className="keyframe-thumb is-output">
+                    <img src={kf.outputImage} alt={`${kf.label} world-model completion`} loading="lazy" decoding="async" />
+                    <span>Output</span>
+                  </div>
+                </div>
+                <div className="keyframe-pair-caption">
+                  <strong>{kf.label}</strong>
+                  {kf.caption && <span>{kf.caption}</span>}
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="featured-project-copy">
+        <p>{project.text}</p>
+        {project.note && <div className="project-note">{project.note}</div>}
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
+  const [modal, setModal] = useState(null);
+  const featuredProjects = projects.filter((p) => p.featured && Array.isArray(p.demos) && p.demos.length > 0);
+  const standardProjects = projects.filter((p) => !(p.featured && Array.isArray(p.demos) && p.demos.length > 0));
+
   return (
     <section className="card projects-section" id="projects">
       <div className="card-title">Selected Projects</div>
-      <div className="project-grid">
-        {projects.map((project) => (
-          <article className="project-card" key={project.title}>
-            <ProjectMediaFrame project={project} />
-            <div className="project-body">
-              <ProjectMeta meta={project.meta} />
-              <h3>{project.title}</h3>
-              <p>{project.text}</p>
-              {project.note && <div className="project-note">{project.note}</div>}
-              <div className="project-actions">
-                <ProjectAction project={project} />
+
+      {featuredProjects.map((project) => (
+        <FeaturedDemoProject project={project} key={project.title} onOpenModal={setModal} />
+      ))}
+
+      {standardProjects.length > 0 && (
+        <div className={`project-grid${standardProjects.length === 2 ? " is-two-col" : ""}`}>
+          {standardProjects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <ProjectMediaFrame project={project} />
+              <div className="project-body">
+                <ProjectMeta meta={project.meta} />
+                <h3>{project.title}</h3>
+                <p>{project.text}</p>
+                {project.note && <div className="project-note">{project.note}</div>}
+                <div className="project-actions">
+                  <ProjectAction project={project} />
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
+
       <DailyPapers />
-      <div className="card-title portfolio-progress-title">More to Come</div>
-      <p className="portfolio-progress-text">My portfolio is still under construction—more stories are on the way.</p>
+
+      {modal && <DemoLightbox modal={modal} onClose={() => setModal(null)} />}
     </section>
   );
 }

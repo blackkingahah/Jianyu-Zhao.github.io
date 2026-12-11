@@ -82,6 +82,16 @@ export const projects = projectItems.map((project) => ({
   ...project,
   image: resolveAsset(project.image),
   video: resolveAsset(project.video),
+  demos: project.demos?.map((demo) => ({
+    ...demo,
+    video: resolveAsset(demo.video),
+    poster: resolveAsset(demo.poster),
+  })),
+  keyframes: project.keyframes?.map((kf) => ({
+    ...kf,
+    inputImage: resolveAsset(kf.inputImage),
+    outputImage: resolveAsset(kf.outputImage),
+  })),
 }));
 
 export function applyTheme() {

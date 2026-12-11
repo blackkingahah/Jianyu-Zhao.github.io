@@ -100,7 +100,22 @@
       "properties": {
         "title": { "$ref": "#/$defs/text" }, "image": { "$ref": "#/$defs/asset" }, "video": { "$ref": "#/$defs/asset" },
         "meta": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" },
-        "action": { "enum": ["app", "github", "demo"] }, "link": { "$ref": "#/$defs/link" }
+        "action": { "enum": ["app", "github", "demo"] }, "link": { "$ref": "#/$defs/link" },
+        "featured": { "type": "boolean" },
+        "demos": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["label", "video", "poster"],
+          "properties": {
+            "badge": { "$ref": "#/$defs/text" }, "label": { "$ref": "#/$defs/text" }, "caption": { "$ref": "#/$defs/text" },
+            "video": { "$ref": "#/$defs/asset" }, "poster": { "$ref": "#/$defs/asset" }
+          }
+        } },
+        "keyframes": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["label", "inputImage", "outputImage"],
+          "properties": {
+            "label": { "$ref": "#/$defs/text" }, "caption": { "$ref": "#/$defs/text" },
+            "inputImage": { "$ref": "#/$defs/asset" }, "outputImage": { "$ref": "#/$defs/asset" }
+          }
+        } }
       }
     } },
     "education": {

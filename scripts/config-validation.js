@@ -39,7 +39,7 @@ export function validateConfigs(configs, assetExists = file => fs.existsSync(pat
     if (!value || typeof value !== "object") return;
     for (const [key, item] of Object.entries(value)) {
       const at = `${location}/${key}`;
-      if (["asset", "image", "video", "logo", "profileImage", "brandLogo", "figure", "certificate"].includes(key) && typeof item === "string") {
+      if (["asset", "image", "video", "logo", "profileImage", "brandLogo", "figure", "certificate", "poster", "inputImage", "outputImage"].includes(key) && typeof item === "string") {
         if (item.split("/").includes("..") || !assetExists(item)) errors.push(`${at}: asset not found: ${item}`);
       } else checkAssets(item, at);
     }
