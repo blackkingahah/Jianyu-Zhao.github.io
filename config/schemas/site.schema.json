@@ -129,7 +129,7 @@
       "type": "object", "additionalProperties": false, "required": ["enabled", "items"],
       "properties": { "enabled": { "type": "boolean" }, "items": { "type": "array", "items": {
         "type": "object", "additionalProperties": false, "required": ["title"],
-        "properties": { "title": { "$ref": "#/$defs/text" }, "organization": { "type": "string" }, "year": { "type": "string" }, "description": { "type": "string" }, "certificate": { "$ref": "#/$defs/asset" } }
+        "properties": { "title": { "$ref": "#/$defs/text" }, "organization": { "type": "string" }, "year": { "type": "string" }, "description": { "type": "string" }, "certificate": { "$ref": "#/$defs/asset" }, "paperLink": { "$ref": "#/$defs/link" }, "citation": { "type": "string" } }
       } } }
     },
     "theme": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^--theme-[a-z-]+$" }, "additionalProperties": { "$ref": "#/$defs/text" } },

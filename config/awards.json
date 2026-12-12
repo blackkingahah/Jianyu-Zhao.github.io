@@ -19,7 +19,9 @@
       "title": "Hebei Provincial Second Prize — Chinese Collegiate Computing Competition",
       "organization": "Chinese Collegiate Computing Competition (中国大学生计算机设计大赛河北赛区二等奖)",
       "year": "2025",
-      "description": "Competition project on ultra-short-term wind power forecasting via CEEMDAN–VMD dual decomposition and SSA-CNN-BiLSTM-Attention (related team technical reference: International Journal of Green Energy, 2025, DOI: 10.1080/15435075.2025.2560575)."
+      "description": "Competition project on ultra-short-term wind power forecasting via CEEMDAN–VMD dual decomposition and SSA-CNN-BiLSTM-Attention.",
+      "paperLink": "https://doi.org/10.1080/15435075.2025.2560575",
+      "citation": "J. Wu, Y. Tang, J. Niu, and L. Guo, “Hybrid signal decomposition with sparrow optimized spatiotemporal network for wind power forecasting and grid resilience,” International Journal of Green Energy, 2025. DOI: 10.1080/15435075.2025.2560575"
     },
     {
       "title": "University First-Class Scholarship",

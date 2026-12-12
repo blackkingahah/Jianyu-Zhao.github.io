@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { education as baseEducation, awards as baseAwards, isSectionVisible } from "../siteConfig";
-import { ArrowLeft, ArrowRight, Image as ImageIcon, Landmark, Trophy, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Image as ImageIcon, Landmark, Trophy, X } from "lucide-react";
 import { useModalDialog } from "../hooks/useModalDialog";
 import { useLanguage } from "../i18n/LanguageContext";
 import { getLocalizedAwards, getLocalizedEducation, zhUi } from "../i18n/zhContent";
@@ -57,16 +57,37 @@ function CertificateModal({ items, index, onChange, onClose, isZh }) {
   );
 }
 
+function copyText(text) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+  const input = document.createElement("textarea");
+  input.value = text;
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand("copy");
+  input.remove();
+  return Promise.resolve();
+}
+
 export default function AcademicBackground() {
   const { lang, isZh } = useLanguage();
   const education = getLocalizedEducation(baseEducation, lang);
   const awards = getLocalizedAwards(baseAwards, lang);
   const certifiedAwards = (awards.items || []).filter((item) => Boolean(item.certificate));
   const [activeIndex, setActiveIndex] = useState(null);
+  const [copiedAwardIdx, setCopiedAwardIdx] = useState(null);
 
   const openCertificate = (item) => {
     const idx = certifiedAwards.indexOf(item);
     if (idx !== -1) setActiveIndex(idx);
+  };
+
+  const handleCopyCitation = (citation, index) => {
+    copyText(citation).then(() => {
+      setCopiedAwardIdx(index);
+      window.setTimeout(() => setCopiedAwardIdx((cur) => (cur === index ? null : cur)), 1500);
+    }).catch(() => {});
   };
 
   return <>
@@ -106,9 +127,36 @@ export default function AcademicBackground() {
                   <span>{isZh ? zhUi.certButton : "Certificate"}</span>
                 </button>
               )}
+              {item.paperLink && (
+                <a
+                  className="award-cert-btn"
+                  href={item.paperLink}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <ExternalLink size={11} aria-hidden="true" />
+                  <span>{isZh ? zhUi.awardPaperButton : "Related Paper (DOI)"}</span>
+                </a>
+              )}
+              {item.citation && (
+                <button
+                  type="button"
+                  className={`award-cert-btn${copiedAwardIdx === index ? " is-copied" : ""}`}
+                  onClick={() => handleCopyCitation(item.citation, index)}
+                >
+                  {copiedAwardIdx === index ? <Check size={12} aria-hidden="true" /> : <Copy size={11} aria-hidden="true" />}
+                  <span>{copiedAwardIdx === index ? (isZh ? zhUi.awardCopiedButton : "Copied") : (isZh ? zhUi.awardCiteButton : "Cite")}</span>
+                </button>
+              )}
             </div>
             {item.organization && <p className="academic-subtitle">{item.organization}</p>}
             {item.description && <p className="academic-description">{item.description}</p>}
+            {item.citation && (
+              <p className="award-citation-box">
+                <strong>{isZh ? zhUi.awardCitationPrefix : "Ref. Paper: "}</strong>
+                <span>{item.citation}</span>
+              </p>
+            )}
           </div>
           {item.year && <span className="award-year">{item.year}</span>}
         </li>)}

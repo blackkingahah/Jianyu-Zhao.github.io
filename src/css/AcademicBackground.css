@@ -50,6 +50,27 @@
 }
 .award-cert-btn:focus-visible { outline: 2px solid var(--theme-color-border); outline-offset: 2px; }
 .award-cert-btn::before { content: none; }
+.award-cert-btn.is-copied {
+  color: #2f7a5a;
+  border-color: rgba(47, 122, 90, 0.45);
+}
+
+.award-citation-box {
+  margin: .42rem 0 0;
+  padding: .42rem .65rem;
+  border-left: 2px solid var(--theme-color-pale);
+  border-radius: 6px;
+  background: var(--theme-color-surface-soft);
+  color: #5b6377;
+  font-size: .74rem;
+  line-height: 1.55;
+  text-align: left;
+  user-select: text;
+}
+.award-citation-box strong {
+  color: var(--theme-text-color);
+  font-weight: 600;
+}
 
 /* Certificate gallery */
 .certificate-gallery {
@@ -229,6 +250,8 @@
 :root[data-theme="dark"] :is(.academic-subtitle, .academic-description, .education-period, .academic-location, .award-year, .certificate-card-year) { color: var(--page-muted); }
 :root[data-theme="dark"] .award-cert-btn { background: var(--theme-surface-soft); border-color: var(--theme-border); }
 :root[data-theme="dark"] .award-cert-btn:hover { background: var(--theme-surface-strong); }
+:root[data-theme="dark"] .award-cert-btn.is-copied { color: #8be0b8; border-color: rgba(139, 224, 184, 0.45); }
+:root[data-theme="dark"] .award-citation-box { background: var(--theme-surface-soft); border-left-color: var(--theme-color-soft); color: var(--page-muted); }
 :root[data-theme="dark"] .certificate-modal { background: var(--page-bg); border-color: var(--theme-border); color: var(--page-text); }
 :root[data-theme="dark"] .certificate-modal-toolbar,
 :root[data-theme="dark"] .certificate-modal-caption { border-color: var(--theme-border); }
