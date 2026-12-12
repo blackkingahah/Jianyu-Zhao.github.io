@@ -368,6 +368,17 @@ export const zhAwards = [
   {
     title: "河北工业大学一等奖学金",
     organization: "河北工业大学",
+    year: "2026",
+    description: "综合排名 1 / 136、绩点排名 2 / 136（专业前 1.5%，GPA 3.96 / 4.0）。",
+  },
+  {
+    title: "河北工业大学校级三好学生",
+    organization: "河北工业大学",
+    year: "2026",
+  },
+  {
+    title: "河北工业大学一等奖学金",
+    organization: "河北工业大学",
     year: "2025",
     description: "综合排名 1 / 136、绩点排名 2 / 136（专业前 1.5%，GPA 3.96 / 4.0）。",
   },
