@@ -1,7 +1,9 @@
 import React from "react";
 import { Quote } from "lucide-react";
 import "../css/About.css";
-import { about } from "../siteConfig";
+import { about as baseAbout } from "../siteConfig";
+import { useLanguage } from "../i18n/LanguageContext";
+import { zhAbout } from "../i18n/zhContent";
 
 function InfoCallout({ icon, label, children, footer, variant = "default" }) {
   return (
@@ -17,6 +19,8 @@ function InfoCallout({ icon, label, children, footer, variant = "default" }) {
 }
 
 export default function About() {
+  const { isZh } = useLanguage();
+  const about = isZh ? zhAbout : baseAbout;
   return (
     <section className="about" id="about">
       <div className="intro-text">

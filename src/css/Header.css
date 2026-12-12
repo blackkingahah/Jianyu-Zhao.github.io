@@ -34,8 +34,13 @@
     align-items: center;
     justify-content: space-between;
 }
-.header-name{
+.header-left {
     margin-right: auto;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+.header-name{
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -244,9 +249,14 @@
 
     .header-container {
         height: 64px;
-        padding: 0.55rem 2rem;
+        padding: 0.55rem 1.25rem;
         box-sizing: border-box;
         position: relative;
+    }
+
+    .brand-logo {
+        width: 120px;
+        height: 36px;
     }
 
     /* Show the menu toggle */

@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { education, awards, isSectionVisible } from "../siteConfig";
+import { education as baseEducation, awards as baseAwards, isSectionVisible } from "../siteConfig";
 import { ArrowLeft, ArrowRight, Image as ImageIcon, Landmark, Trophy, X } from "lucide-react";
 import { useModalDialog } from "../hooks/useModalDialog";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getLocalizedAwards, getLocalizedEducation, zhUi } from "../i18n/zhContent";
 import "../css/AcademicBackground.css";
 
-function CertificateModal({ items, index, onChange, onClose }) {
+function CertificateModal({ items, index, onChange, onClose, isZh }) {
   const dialog = useRef(null);
   useModalDialog(dialog);
   const current = items[index];
@@ -37,12 +39,12 @@ function CertificateModal({ items, index, onChange, onClose }) {
           <div className="certificate-modal-controls">
             {items.length > 1 && (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous certificate"><ArrowLeft size={16} /></button>
+                <button type="button" onClick={() => step(-1)} aria-label={isZh ? zhUi.certPrev : "Previous certificate"}><ArrowLeft size={16} /></button>
                 <span className="certificate-modal-count">{index + 1} / {items.length}</span>
-                <button type="button" onClick={() => step(1)} aria-label="Next certificate"><ArrowRight size={16} /></button>
+                <button type="button" onClick={() => step(1)} aria-label={isZh ? zhUi.certNext : "Next certificate"}><ArrowRight size={16} /></button>
               </>
             )}
-            <button type="button" onClick={onClose} aria-label="Close certificate preview"><X size={17} /></button>
+            <button type="button" onClick={onClose} aria-label={isZh ? zhUi.certClose : "Close certificate preview"}><X size={17} /></button>
           </div>
         </div>
         <div className="certificate-modal-stage">
@@ -56,6 +58,9 @@ function CertificateModal({ items, index, onChange, onClose }) {
 }
 
 export default function AcademicBackground() {
+  const { lang, isZh } = useLanguage();
+  const education = getLocalizedEducation(baseEducation, lang);
+  const awards = getLocalizedAwards(baseAwards, lang);
   const certifiedAwards = (awards.items || []).filter((item) => Boolean(item.certificate));
   const [activeIndex, setActiveIndex] = useState(null);
 
@@ -66,9 +71,9 @@ export default function AcademicBackground() {
 
   return <>
     {isSectionVisible(education) && <section className="academic-section" id="education" aria-labelledby="education-heading">
-      <h2 className="card-title" id="education-heading">Education</h2>
+      <h2 className="card-title" id="education-heading">{isZh ? zhUi.educationTitle : "Education"}</h2>
       <ul className="academic-list education-path">
-        {education.items.map((item, index) => <li className="academic-item" key={`${item.institution}-${index}`}>
+        {education.items.map((item, index) => <li className="academic-item" key={index}>
           <span className="school-emblem" aria-hidden={!item.logo}>
             {item.logo ? <img className="school-emblem-img" src={item.logo} alt={`${item.institution} emblem`} /> : <Landmark />}
           </span>
@@ -83,9 +88,9 @@ export default function AcademicBackground() {
       </ul>
     </section>}
     {isSectionVisible(awards) && <section className="academic-section" id="awards" aria-labelledby="awards-heading">
-      <h2 className="card-title" id="awards-heading">Selected Awards &amp; Certificates</h2>
+      <h2 className="card-title" id="awards-heading">{isZh ? zhUi.awardsTitle : "Selected Awards & Certificates"}</h2>
       <ul className="academic-list awards-list">
-        {awards.items.map((item, index) => <li className="academic-item" key={`${item.title}-${index}`}>
+        {awards.items.map((item, index) => <li className="academic-item" key={index}>
           <span className="honor-emblem" aria-hidden="true"><Trophy /></span>
           <div className="academic-details">
             <div className="academic-item-heading">
@@ -98,7 +103,7 @@ export default function AcademicBackground() {
                   onClick={() => openCertificate(item)}
                 >
                   <ImageIcon size={12} aria-hidden="true" />
-                  <span>Certificate</span>
+                  <span>{isZh ? zhUi.certButton : "Certificate"}</span>
                 </button>
               )}
             </div>
@@ -109,12 +114,12 @@ export default function AcademicBackground() {
         </li>)}
       </ul>
       {certifiedAwards.length > 0 && (
-        <div className="certificate-gallery" aria-label="Award and patent certificates">
+        <div className="certificate-gallery" aria-label={isZh ? zhUi.certGalleryAria : "Award and patent certificates"}>
           {certifiedAwards.map((item, idx) => (
             <button
               type="button"
               className="certificate-card"
-              key={`${item.title}-cert-${idx}`}
+              key={idx}
               aria-haspopup="dialog"
               onClick={() => setActiveIndex(idx)}
             >
@@ -135,6 +140,7 @@ export default function AcademicBackground() {
           index={activeIndex}
           onChange={setActiveIndex}
           onClose={() => setActiveIndex(null)}
+          isZh={isZh}
         />
       )}
     </section>}

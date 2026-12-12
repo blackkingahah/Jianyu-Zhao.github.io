@@ -10,6 +10,8 @@ import RelatedPapers from "./RelatedPapers";
 
 import PdfPreview from "./PdfPreview";
 import { loadPdfDocument } from "../utils/loadPdfDocument";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getLocalizedPublicationPreview, zhUi } from "../i18n/zhContent";
 
 function MetricBars({ rows, title, percent = false }) {
   return <div className="metric-bars"><h4>{title}</h4><p className="metric-scale">{percent ? "Accuracy · 0–100%" : "Correlation · 0–1"}</p>
@@ -38,6 +40,7 @@ function BudgetChart({ rows, title }) {
 }
 
 export default function PublicationPreview({ paper, papers, onChange, onClose, onCopy, copied }) {
+  const { lang, isZh } = useLanguage();
   const dialog = useRef(null);
   useModalDialog(dialog);
   const scrollArea = useRef(null);
@@ -49,7 +52,8 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
   const returnFocus = useRef(null);
   const pointerOpened = useRef(false);
   const [relatedPdf, setRelatedPdf] = useState(null);
-  const story = resolvePublicationPreview(paper, stories[paper.id]);
+  const localizedStory = getLocalizedPublicationPreview(paper.id, stories[paper.id], lang);
+  const story = resolvePublicationPreview(paper, localizedStory);
   const hasPaperPdf = Boolean(paper.pdfUrl || /^https?:\/\//i.test(paper.link));
   const hasExternalSource = /^https?:\/\//i.test(story.source);
   const layout = story.template;
@@ -76,7 +80,7 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
     <div className="study-figure-scroll" tabIndex={expanded ? 0 : undefined} aria-label="Method figure">
       <img src={story.figure} alt={story.figureCaption} style={story.blendFigureBackground ? undefined : { filter: "none", mixBlendMode: "normal" }} />
     </div>
-    <figcaption><span>{story.figureCaption}</span><button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? <Minus /> : <Maximize2 />}{expanded ? "Fit figure" : "Enlarge"}</button></figcaption>
+    <figcaption><span>{story.figureCaption}</span><button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? <Minus /> : <Maximize2 />}{expanded ? (isZh ? zhUi.previewFit : "Fit figure") : (isZh ? zhUi.previewEnlarge : "Enlarge")}</button></figcaption>
   </figure>;
 
   return <><dialog className={`research-preview study--${publicationTemplates[layout]?.className ?? "basic"}`} ref={dialog} onPointerDownCapture={() => { pointerOpened.current = true; }} onKeyDownCapture={() => { pointerOpened.current = false; }} aria-labelledby="research-paper-title" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
@@ -90,11 +94,11 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
       </defs>
     </svg>
     <div className="research-toolbar">
-      <button className="research-previous" type="button" aria-label="Previous paper" onClick={() => changePaper(-1)}><ArrowLeft />Previous</button>
+      <button className="research-previous" type="button" aria-label={isZh ? zhUi.previewPrev : "Previous paper"} onClick={() => changePaper(-1)}><ArrowLeft />{isZh ? zhUi.previewPrev : "Previous"}</button>
       <div className="research-window-controls">
         <span>{index + 1} / {papers.length}</span>
-        <button className="research-next" type="button" aria-label="Next paper" onClick={() => changePaper(1)}>Next<ArrowRight /></button>
-        <button type="button" aria-label="Close paper preview" onClick={onClose}><X /></button>
+        <button className="research-next" type="button" aria-label={isZh ? zhUi.previewNext : "Next paper"} onClick={() => changePaper(1)}>{isZh ? zhUi.previewNext : "Next"}<ArrowRight /></button>
+        <button type="button" aria-label={isZh ? zhUi.previewClose : "Close paper preview"} onClick={onClose}><X /></button>
       </div>
     </div>
     <div className="research-scroll" ref={scrollArea} key={`paper-content-${paper.id}`}>
@@ -108,14 +112,14 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
         <div className="study-byline">
         <p className="study-authors">{paper.authors.map((author, i) => author.strong ? <strong key={i}>{author.text}</strong> : <React.Fragment key={i}>{author.text}</React.Fragment>)}</p>
         <div className="study-resources">
-          <button ref={paperButton} type="button" onClick={() => { if (hasPaperPdf) setPdfOpen(true); else setPdfNotice(true); }} aria-haspopup="dialog"><FileText aria-hidden="true" />{pdfNotice && !hasPaperPdf ? "Under Review" : "Paper"}</button>
-          {story.source !== paper.link && hasExternalSource && <a href={story.source} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" />Full text</a>}
-          <button type="button" onClick={event => onCopy(paper, event, false)}><Quote aria-hidden="true" /><span aria-live="polite">{copied === paper.id ? "Copied" : "Cite"}</span></button>
+          <button ref={paperButton} type="button" onClick={() => { if (hasPaperPdf) setPdfOpen(true); else setPdfNotice(true); }} aria-haspopup="dialog"><FileText aria-hidden="true" />{pdfNotice && !hasPaperPdf ? (isZh ? zhUi.previewUnderReview : "Under Review") : (isZh ? zhUi.pubPaper : "Paper")}</button>
+          {story.source !== paper.link && hasExternalSource && <a href={story.source} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" />{isZh ? zhUi.previewFullText : "Full text"}</a>}
+          <button type="button" onClick={event => onCopy(paper, event, false)}><Quote aria-hidden="true" /><span aria-live="polite">{copied === paper.id ? (isZh ? zhUi.pubCopied : "Copied") : (isZh ? zhUi.pubCite : "Cite")}</span></button>
         </div>
         </div>
       </div>
       <div className="study-content">
-        <details className="study-abstract study-abstract-top" id="study-abstract" key={`abstract-${paper.id}`} open={story.abstractExpanded || undefined}><summary>{story.labels.abstract} <span>+</span></summary><div>{(paper.abstract || "Abstract not provided.").split(/\n\s*\n/).map((text, i) => <p key={i}>{text}</p>)}</div></details>
+        <details className="study-abstract study-abstract-top" id="study-abstract" key={`abstract-${paper.id}`} open={story.abstractExpanded || undefined}><summary>{story.labels.abstract} <span>+</span></summary><div>{(paper.abstract || (isZh ? zhUi.previewNoAbstract : "Abstract not provided.")).split(/\n\s*\n/).map((text, i) => <p key={i}>{text}</p>)}</div></details>
         {layout !== "basic" && <>
         {layout === "comparison" && introduction}
         {layout === "narrative" && <section className="study-question"><p className="study-eyebrow">{story.labels.idea}</p><h3>{story.takeaway}</h3><p>{story.intro}</p></section>}
@@ -169,7 +173,7 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
           {hasExternalSource ? <a className="study-source" href={story.source} target="_blank" rel="noreferrer">{story.sourceLabel}</a> : <span className="study-source">{story.sourceLabel}</span>}
         </section>}
         </>}
-        <div className="study-bottom"><span>{paper.venue}</span>{hasExternalSource ? <a href={story.source} target="_blank" rel="noreferrer">Continue reading the full paper</a> : <span>Manuscript under review · PDF available upon acceptance</span>}</div>
+        <div className="study-bottom"><span>{paper.venue}</span>{hasExternalSource ? <a href={story.source} target="_blank" rel="noreferrer">{isZh ? zhUi.previewContinue : "Continue reading the full paper"}</a> : <span>{isZh ? zhUi.previewBottomReview : "Manuscript under review · PDF available upon acceptance"}</span>}</div>
         <RelatedPapers key={`related-${paper.id}`} paper={paper} onOpen={(item, button) => { returnFocus.current = button; setRelatedPdf(item); setPdfOpen(true); }} />
       </div>
     </div>

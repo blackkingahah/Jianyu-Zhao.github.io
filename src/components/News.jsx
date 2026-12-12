@@ -1,7 +1,9 @@
 import React, { useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import "../css/News.css";
-import { newsItems } from "../siteConfig";
+import { newsItems as baseNewsItems } from "../siteConfig";
+import { useLanguage } from "../i18n/LanguageContext";
+import { zhNewsItems, zhUi } from "../i18n/zhContent";
 
 const COMPACT_THRESHOLD = 2;
 
@@ -14,6 +16,8 @@ function NewsSegment({ segment }) {
 }
 
 export default function News() {
+  const { isZh } = useLanguage();
+  const newsItems = isZh ? zhNewsItems : baseNewsItems;
   const [expanded, setExpanded] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
   const listRef = useRef(null);
@@ -41,7 +45,7 @@ export default function News() {
   return (
     <section className="News" id="news">
       <div className="news-header">
-        <div className="card-title">News</div>
+        <div className="card-title">{isZh ? zhUi.newsTitle : "News"}</div>
         {canToggle && (
           <button
             type="button"
@@ -50,7 +54,7 @@ export default function News() {
             aria-controls="news-list-items"
             onClick={handleToggle}
           >
-            <span>{expanded ? "Collapse" : `Expand all (${newsItems.length})`}</span>
+            <span>{expanded ? (isZh ? zhUi.newsCollapse : "Collapse") : (isZh ? zhUi.newsExpandAll(newsItems.length) : `Expand all (${newsItems.length})`)}</span>
             {expanded ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
           </button>
         )}
@@ -85,7 +89,7 @@ export default function News() {
             aria-controls="news-list-items"
             onClick={handleToggle}
           >
-            <span>{expanded ? "Collapse to compact box" : `Scroll inside or expand all ${newsItems.length} updates`}</span>
+            <span>{expanded ? (isZh ? zhUi.newsFooterCollapse : "Collapse to compact box") : (isZh ? zhUi.newsFooterExpand(newsItems.length) : `Scroll inside or expand all ${newsItems.length} updates`)}</span>
             {expanded ? <ChevronUp size={13} aria-hidden="true" /> : <ChevronDown size={13} aria-hidden="true" />}
           </button>
         )}

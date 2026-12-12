@@ -8,3 +8,8 @@ strong{
     font-family: 'Sigmar One', serif;
     /*margin-top: 1rem;*/
 }
+:root[data-lang="zh"] .card-title {
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}

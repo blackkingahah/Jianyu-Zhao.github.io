@@ -6,7 +6,9 @@ import { MdEmail } from "react-icons/md";
 import { RiInstagramFill } from "react-icons/ri";
 import { TbBrandOpenai } from "react-icons/tb";
 import { BookOpen, Camera, Check, Copy, GraduationCap, Sparkles } from "lucide-react";
-import { hero } from "../siteConfig";
+import { hero as baseHero } from "../siteConfig";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getLocalizedHero, zhHero } from "../i18n/zhContent";
 const loadResumePreview = () => import("./ResumePreview");
 const ResumePreview = lazy(loadResumePreview);
 
@@ -45,6 +47,8 @@ function copyValue(text) {
 }
 
 export default function Hero() {
+  const { lang, isZh } = useLanguage();
+  const hero = getLocalizedHero(baseHero, lang);
   const [preview, setPreview] = useState(null);
   const [copiedContact, setCopiedContact] = useState("");
 
@@ -74,12 +78,12 @@ export default function Hero() {
             onClick={event => { if (link.preview === "pdf" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); setPreview(link); } }}>{link.label}</a>)}
         </div>
         {Array.isArray(hero.contacts) && hero.contacts.length > 0 && (
-          <div className="hero-contacts" aria-label="Direct contact information">
+          <div className="hero-contacts" aria-label={isZh ? zhHero.directContactAria : "Direct contact information"}>
             {hero.contacts.map((item) => {
               const Icon = contactIcons[item.icon];
               const isCopied = copiedContact === item.value;
               return (
-                <div className="hero-contact-row" key={`${item.label}-${item.value}`}>
+                <div className="hero-contact-row" key={`${item.icon}-${item.value}`}>
                   {Icon && <Icon className="hero-contact-icon" aria-hidden="true" />}
                   <div className="hero-contact-text">
                     <span className="hero-contact-label">{item.label}</span>
@@ -93,8 +97,8 @@ export default function Hero() {
                     type="button"
                     className={`hero-contact-copy${isCopied ? " is-copied" : ""}`}
                     onClick={() => handleCopy(item.value)}
-                    title={isCopied ? "Copied" : `Copy ${item.label}`}
-                    aria-label={isCopied ? `${item.label} copied` : `Copy ${item.label}: ${item.value}`}
+                    title={isCopied ? (isZh ? zhHero.copied : "Copied") : (isZh ? `${zhHero.copyPrefix}${item.label}` : `Copy ${item.label}`)}
+                    aria-label={isCopied ? (isZh ? `已复制${item.label}` : `${item.label} copied`) : (isZh ? `复制${item.label}：${item.value}` : `Copy ${item.label}: ${item.value}`)}
                   >
                     {isCopied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
                   </button>
@@ -105,9 +109,9 @@ export default function Hero() {
         )}
         <div className="contact-small">{hero.socialLinks.map((item) => {
           const Icon = socialIcons[item.icon];
-          return <a key={item.label} aria-label={item.label} title={item.label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{Icon && <Icon />}</a>;
+          return <a key={item.icon} aria-label={item.label} title={item.label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{Icon && <Icon />}</a>;
         })}</div>
-        <div className="small-text">Last updated: {import.meta.env.VITE_BUILD_DATE}</div>
+        <div className="small-text">{isZh ? zhHero.lastUpdated : "Last updated: "}{import.meta.env.VITE_BUILD_DATE}</div>
       </div>
     </div>{preview && <Suspense fallback={null}><ResumePreview url={preview.url} name={hero.name} onClose={() => setPreview(null)} /></Suspense>}</div>
   );

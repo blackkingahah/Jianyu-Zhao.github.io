@@ -5,10 +5,12 @@ import { BsStars } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
 import { SiHuggingface } from "react-icons/si";
 import { TbPhotoSearch } from "react-icons/tb";
-import { projects } from "../siteConfig";
+import { projects as baseProjects } from "../siteConfig";
 import DailyPapers from "./DailyPapers";
 import useNearViewport from "../hooks/useNearViewport";
 import { useModalDialog } from "../hooks/useModalDialog";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getLocalizedProjects, zhUi } from "../i18n/zhContent";
 
 const actionDetails = {
   app: { label: "App", Icon: Smartphone },
@@ -20,6 +22,7 @@ const metaIcons = {
   XR: BsStars,
   "Embodied AI": BsStars,
   "Embodied AI · Peking University": BsStars,
+  "具身智能 · 北京大学": BsStars,
   "Computer Vision": ScanEye,
   "ICLR 2027 · CVPR 2027": ScanEye,
   "Engineering & AI": Cpu,
@@ -126,7 +129,7 @@ function ProjectMeta({ meta }) {
   );
 }
 
-function DemoLightbox({ modal, onClose }) {
+function DemoLightbox({ modal, onClose, isZh }) {
   const dialogRef = useRef(null);
   useModalDialog(dialogRef);
 
@@ -143,7 +146,7 @@ function DemoLightbox({ modal, onClose }) {
           <span className="project-lightbox-eyebrow">{modal.eyebrow}</span>
           <h4>{modal.title}</h4>
         </div>
-        <button type="button" className="project-lightbox-close" aria-label="Close preview" onClick={onClose}>
+        <button type="button" className="project-lightbox-close" aria-label={isZh ? zhUi.projModalClose : "Close preview"} onClick={onClose}>
           <X size={18} aria-hidden="true" />
         </button>
       </div>
@@ -151,7 +154,7 @@ function DemoLightbox({ modal, onClose }) {
       {modal.kind === "videos" ? (
         <div className="project-lightbox-grid">
           {modal.demos.map((demo, idx) => (
-            <figure className="project-lightbox-panel" key={demo.label}>
+            <figure className="project-lightbox-panel" key={idx}>
               <div className="project-lightbox-stage">
                 {demo.badge && <span className={`demo-stage-badge${idx === 1 ? " is-output" : ""}`}>{demo.badge}</span>}
                 <video poster={demo.poster} controls autoPlay muted loop playsInline preload="auto">
@@ -169,21 +172,21 @@ function DemoLightbox({ modal, onClose }) {
         <div className="project-lightbox-grid">
           <figure className="project-lightbox-panel">
             <div className="project-lightbox-stage">
-              <span className="demo-stage-badge">INPUT · 3D POINT CLOUD</span>
+              <span className="demo-stage-badge">{isZh ? zhUi.projModalInputBadge : "INPUT · 3D POINT CLOUD"}</span>
               <img src={modal.keyframe.inputImage} alt={`${modal.keyframe.label} — 3D point-cloud input`} />
             </div>
             <figcaption>
-              <strong>Sparse 3D Point-Cloud Render</strong>
-              <span>Unprojected 2D views showing occluded black regions along the camera trajectory.</span>
+              <strong>{isZh ? zhUi.projModalInputTitle : "Sparse 3D Point-Cloud Render"}</strong>
+              <span>{isZh ? zhUi.projModalInputCaption : "Unprojected 2D views showing occluded black regions along the camera trajectory."}</span>
             </figcaption>
           </figure>
           <figure className="project-lightbox-panel">
             <div className="project-lightbox-stage">
-              <span className="demo-stage-badge is-output">{modal.outputBadge || "OUTPUT · WORLD MODEL"}</span>
+              <span className="demo-stage-badge is-output">{modal.outputBadge || (isZh ? "输出 · 世界模型" : "OUTPUT · WORLD MODEL")}</span>
               <img src={modal.keyframe.outputImage} alt={`${modal.keyframe.label} — world-model completion`} />
             </div>
             <figcaption>
-              <strong>{modal.outputLabel || "Streaming World-Model Completion"}</strong>
+              <strong>{modal.outputLabel || (isZh ? "流式世界模型补全" : "Streaming World-Model Completion")}</strong>
               <span>{modal.keyframe.caption}</span>
             </figcaption>
           </figure>
@@ -193,7 +196,7 @@ function DemoLightbox({ modal, onClose }) {
   );
 }
 
-function FeaturedDemoProject({ project, onOpenModal }) {
+function FeaturedDemoProject({ project, onOpenModal, isZh }) {
   const stageRef = useRef(null);
   const videoRefs = useRef([]);
   const [playing, setPlaying] = useState(false);
@@ -285,6 +288,8 @@ function FeaturedDemoProject({ project, onOpenModal }) {
     Promise.all(videos.map((v) => v.play().catch(() => {}))).then(() => setPlaying(true));
   };
 
+  const modelTag = project.demos?.[1]?.badge?.replace(/^(?:OUTPUT|输出)\s*·\s*/i, "") || (isZh ? "世界模型补全" : "WORLD-MODEL COMPLETION");
+
   return (
     <article className="featured-project-card" ref={stageRef}>
       <div className="featured-project-head">
@@ -292,14 +297,14 @@ function FeaturedDemoProject({ project, onOpenModal }) {
           <ProjectMeta meta={project.meta} />
           <h3>{project.title}</h3>
         </div>
-        <div className="featured-demo-controls" aria-label="Synchronized demo video controls">
+        <div className="featured-demo-controls" aria-label={isZh ? zhUi.projControlsAria : "Synchronized demo video controls"}>
           <button type="button" className="demo-ctrl-btn" onClick={togglePlay}>
             {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
-            <span>{playing ? "Pause" : "Play"}</span>
+            <span>{playing ? (isZh ? zhUi.projPause : "Pause") : (isZh ? zhUi.projPlay : "Play")}</span>
           </button>
-          <button type="button" className="demo-ctrl-btn" onClick={restartSynced} title="Restart both videos in sync">
+          <button type="button" className="demo-ctrl-btn" onClick={restartSynced} title={isZh ? zhUi.projSyncTitle : "Restart both videos in sync"}>
             <RotateCcw size={13} aria-hidden="true" />
-            <span>Sync</span>
+            <span>{isZh ? zhUi.projSync : "Sync"}</span>
           </button>
           <button
             type="button"
@@ -307,13 +312,13 @@ function FeaturedDemoProject({ project, onOpenModal }) {
             aria-haspopup="dialog"
             onClick={() => onOpenModal({
               kind: "videos",
-              eyebrow: "PEKING UNIVERSITY · SYNCHRONIZED 81-FRAME CAMERA TRAJECTORY",
+              eyebrow: isZh ? zhUi.projModalEyebrow : "PEKING UNIVERSITY · SYNCHRONIZED 81-FRAME CAMERA TRAJECTORY",
               title: project.title,
               demos: project.demos,
             })}
           >
             <Maximize2 size={13} aria-hidden="true" />
-            <span>Full View</span>
+            <span>{isZh ? zhUi.projFullView : "Full View"}</span>
           </button>
         </div>
       </div>
@@ -321,13 +326,13 @@ function FeaturedDemoProject({ project, onOpenModal }) {
       {/* Side-by-Side Synchronized Real Demo Videos */}
       <div className="featured-demo-videos">
         {project.demos.map((demo, idx) => (
-          <figure className="featured-demo-pane" key={demo.label}>
+          <figure className="featured-demo-pane" key={idx}>
             <div className="featured-video-stage">
               {demo.badge && (
                 <span className={`demo-stage-badge${idx === 1 ? " is-output" : ""}`}>{demo.badge}</span>
               )}
               {inView && !readyFlags[idx] && (
-                <span className="demo-buffering-pill" aria-live="polite">Loading video…</span>
+                <span className="demo-buffering-pill" aria-live="polite">{isZh ? zhUi.projLoading : "Loading video…"}</span>
               )}
               <video
                 ref={(el) => { videoRefs.current[idx] = el; }}
@@ -356,19 +361,19 @@ function FeaturedDemoProject({ project, onOpenModal }) {
       {Array.isArray(project.keyframes) && project.keyframes.length > 0 && (
         <div className="featured-keyframes-block">
           <div className="featured-keyframes-header">
-            <span>TRAJECTORY KEYFRAME COMPARISONS (3D POINT CLOUD → {project.demos?.[1]?.badge?.replace(/^OUTPUT\s*·\s*/i, "") || "WORLD-MODEL COMPLETION"})</span>
-            <small>Click any pair to inspect full-resolution frames</small>
+            <span>{isZh ? zhUi.projKeyframeHeader(modelTag) : `TRAJECTORY KEYFRAME COMPARISONS (3D POINT CLOUD → ${modelTag})`}</span>
+            <small>{isZh ? zhUi.projKeyframeHint : "Click any pair to inspect full-resolution frames"}</small>
           </div>
           <div className="featured-keyframes-grid">
-            {project.keyframes.map((kf) => (
+            {project.keyframes.map((kf, kfIdx) => (
               <button
                 type="button"
-                key={kf.label}
+                key={kfIdx}
                 className="keyframe-pair-card"
                 aria-haspopup="dialog"
                 onClick={() => onOpenModal({
                   kind: "keyframe",
-                  eyebrow: `KEYFRAME COMPARISON · ${kf.label.toUpperCase()}`,
+                  eyebrow: isZh ? zhUi.projKeyframeEyebrow(kf.label) : `KEYFRAME COMPARISON · ${kf.label.toUpperCase()}`,
                   title: project.title,
                   keyframe: kf,
                   outputBadge: project.demos?.[1]?.badge,
@@ -378,11 +383,11 @@ function FeaturedDemoProject({ project, onOpenModal }) {
                 <div className="keyframe-pair-images">
                   <div className="keyframe-thumb">
                     <img src={kf.inputImage} alt={`${kf.label} input point cloud`} loading="lazy" decoding="async" />
-                    <span>Input</span>
+                    <span>{isZh ? zhUi.projInputTag : "Input"}</span>
                   </div>
                   <div className="keyframe-thumb is-output">
                     <img src={kf.outputImage} alt={`${kf.label} world-model completion`} loading="lazy" decoding="async" />
-                    <span>Output</span>
+                    <span>{isZh ? zhUi.projOutputTag : "Output"}</span>
                   </div>
                 </div>
                 <div className="keyframe-pair-caption">
@@ -404,22 +409,24 @@ function FeaturedDemoProject({ project, onOpenModal }) {
 }
 
 export default function Projects() {
+  const { lang, isZh } = useLanguage();
+  const projects = getLocalizedProjects(baseProjects, lang);
   const [modal, setModal] = useState(null);
   const featuredProjects = projects.filter((p) => p.featured && Array.isArray(p.demos) && p.demos.length > 0);
   const standardProjects = projects.filter((p) => !(p.featured && Array.isArray(p.demos) && p.demos.length > 0));
 
   return (
     <section className="card projects-section" id="projects">
-      <div className="card-title">Selected Projects</div>
+      <div className="card-title">{isZh ? zhUi.projectsTitle : "Selected Projects"}</div>
 
-      {featuredProjects.map((project) => (
-        <FeaturedDemoProject project={project} key={project.title} onOpenModal={setModal} />
+      {featuredProjects.map((project, idx) => (
+        <FeaturedDemoProject project={project} key={idx} onOpenModal={setModal} isZh={isZh} />
       ))}
 
       {standardProjects.length > 0 && (
         <div className={`project-grid${standardProjects.length === 1 ? " is-single-col" : standardProjects.length === 2 ? " is-two-col" : ""}`}>
-          {standardProjects.map((project) => (
-            <article className="project-card" key={project.title}>
+          {standardProjects.map((project, idx) => (
+            <article className="project-card" key={idx}>
               <ProjectMediaFrame project={project} />
               <div className="project-body">
                 <ProjectMeta meta={project.meta} />
@@ -437,7 +444,7 @@ export default function Projects() {
 
       <DailyPapers />
 
-      {modal && <DemoLightbox modal={modal} onClose={() => setModal(null)} />}
+      {modal && <DemoLightbox modal={modal} onClose={() => setModal(null)} isZh={isZh} />}
     </section>
   );
 }

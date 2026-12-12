@@ -5,6 +5,9 @@ import { MdEmail } from "react-icons/md";
 import { experiences, hero } from "../siteConfig";
 import useColorMode from "../hooks/useColorMode";
 import { createIntroRenderer } from "../utils/introCanvas";
+import { useLanguage } from "../i18n/LanguageContext";
+import { zhIntro } from "../i18n/zhContent";
+import LanguageSwitch from "./LanguageSwitch";
 import "../css/IntroStage.css";
 
 const loadResumePreview = () => import("./ResumePreview");
@@ -179,6 +182,7 @@ export default function IntroStage({ onEnterPortfolio }) {
   const visibleRef = useRef(true);
 
   const [colorMode, , preference, setColorPreference] = useColorMode();
+  const { isZh } = useLanguage();
   const [paused, setPaused] = useState(() => (
     typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
   ));
@@ -247,28 +251,28 @@ export default function IntroStage({ onEnterPortfolio }) {
     {
       id: "sigs",
       logo: tsinghuaLogo,
-      logoAlt: "Tsinghua University seal",
-      title: "Tsinghua SIGS",
-      badge: "2026.10–Present",
-      sub: "Research Intern · Video Gen & RSI",
+      logoAlt: isZh ? zhIntro.credentials.sigs.logoAlt : "Tsinghua University seal",
+      title: isZh ? zhIntro.credentials.sigs.title : "Tsinghua SIGS",
+      badge: isZh ? zhIntro.credentials.sigs.badge : "2026.10–Present",
+      sub: isZh ? zhIntro.credentials.sigs.sub : "Research Intern · Video Gen & RSI",
       targetId: "experience",
     },
     {
       id: "pku",
       logo: pkuLogo,
-      logoAlt: "Peking University seal",
-      title: "Peking University",
-      badge: "2026.04–2026.08",
-      sub: "Ex-Intern · Spatial Intelligence",
+      logoAlt: isZh ? zhIntro.credentials.pku.logoAlt : "Peking University seal",
+      title: isZh ? zhIntro.credentials.pku.title : "Peking University",
+      badge: isZh ? zhIntro.credentials.pku.badge : "2026.04–2026.08",
+      sub: isZh ? zhIntro.credentials.pku.sub : "Ex-Intern · Spatial Intelligence",
       targetId: "experience",
     },
     {
       id: "hebut",
       logo: hebutLogo,
-      logoAlt: "HEBUT seal",
-      title: "HEBUT",
-      badge: "Project 211",
-      sub: "Comp. 1/136 · GPA 2/136 (3.96)",
+      logoAlt: isZh ? zhIntro.credentials.hebut.logoAlt : "HEBUT seal",
+      title: isZh ? zhIntro.credentials.hebut.title : "HEBUT",
+      badge: isZh ? zhIntro.credentials.hebut.badge : "Project 211",
+      sub: isZh ? zhIntro.credentials.hebut.sub : "Comp. 1/136 · GPA 2/136 (3.96)",
       targetId: "education",
     },
   ];
@@ -296,18 +300,22 @@ export default function IntroStage({ onEnterPortfolio }) {
   };
 
   const handleStageClick = (event) => {
-    if (event.target.closest("button, a, .intro-letter, .intro-avatar-stage")) return;
+    if (event.target.closest("button, a, .intro-letter, .intro-avatar-stage, .lang-switch")) return;
     const rect = event.currentTarget.getBoundingClientRect();
     rendererRef.current?.pulse(event.clientX - rect.left, event.clientY - rect.top);
   };
 
   const themeIdx = preference === "system" ? 0 : preference === "light" ? 1 : 2;
 
+  const researchTerms = isZh
+    ? zhIntro.researchLine
+    : ["Spatial Intelligence", "Controllable Video Generation", "GUI Agent RSI"];
+
   return (
     <section
       ref={sectionRef}
       className="intro-stage"
-      aria-label="Jianyu Zhao interactive academic showcase"
+      aria-label={isZh ? zhIntro.ariaLabel : "Jianyu Zhao interactive academic showcase"}
       onPointerMove={handleStagePointerMove}
       onClick={handleStageClick}
     >
@@ -316,17 +324,20 @@ export default function IntroStage({ onEnterPortfolio }) {
       {/* Layer 2: Crisp Retina 3D Gaussian Splatting, Camera Frustums & RSI Reticle Overlay */}
       <canvas ref={overlayCanvasRef} className="intro-canvas intro-canvas-overlay" aria-hidden="true" />
 
+      {/* Top-left EN / 中文 language switcher */}
+      <LanguageSwitch variant="intro" />
+
       {/* Top-right 3-way rubber segmented theme switcher */}
-      <div className="intro-theme-segment" role="radiogroup" aria-label="Color theme">
+      <div className="intro-theme-segment" role="radiogroup" aria-label={isZh ? zhIntro.themeGroupLabel : "Color theme"}>
         <span
           className="intro-theme-thumb"
           style={{ transform: `translateX(${themeIdx * 100}%)` }}
           aria-hidden="true"
         />
         {[
-          { id: "system", label: "System", icon: Monitor },
-          { id: "light", label: "Light", icon: Sun },
-          { id: "dark", label: "Dark", icon: Moon },
+          { id: "system", label: isZh ? zhIntro.themes.system : "System", icon: Monitor },
+          { id: "light", label: isZh ? zhIntro.themes.light : "Light", icon: Sun },
+          { id: "dark", label: isZh ? zhIntro.themes.dark : "Dark", icon: Moon },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -353,15 +364,15 @@ export default function IntroStage({ onEnterPortfolio }) {
         <p className="intro-cn-name">赵 健 宇</p>
 
         <p className="intro-research-line">
-          <span>Spatial Intelligence</span>
+          <span>{researchTerms[0]}</span>
           <i aria-hidden="true" />
-          <span>Controllable Video Generation</span>
+          <span>{researchTerms[1]}</span>
           <i aria-hidden="true" />
-          <span>GUI Agent RSI</span>
+          <span>{researchTerms[2]}</span>
         </p>
 
         {/* Key Academic & Research Highlights Strip (Tsinghua SIGS · PKU · HEBUT 1/136) */}
-        <div className="intro-credentials" aria-label="Academic and research highlights">
+        <div className="intro-credentials" aria-label={isZh ? zhIntro.credentialsAriaLabel : "Academic and research highlights"}>
           {credentials.map((cred) => (
             <button
               key={cred.id}
@@ -391,20 +402,20 @@ export default function IntroStage({ onEnterPortfolio }) {
             type="button"
             className={`intro-pill${copiedKey === "email" ? " is-copied" : ""}`}
             onClick={() => handleCopy("email", emailVal)}
-            title={`Copy email: ${emailVal}`}
+            title={isZh ? zhIntro.copyEmailTitle(emailVal) : `Copy email: ${emailVal}`}
           >
             {copiedKey === "email" ? <Check size={14} aria-hidden="true" /> : <MdEmail size={15} aria-hidden="true" />}
-            <span>{copiedKey === "email" ? "Email Copied" : emailVal}</span>
+            <span>{copiedKey === "email" ? (isZh ? zhIntro.emailCopied : "Email Copied") : emailVal}</span>
           </button>
 
           <button
             type="button"
             className={`intro-pill${copiedKey === "wechat" ? " is-copied" : ""}`}
             onClick={() => handleCopy("wechat", wechatVal)}
-            title={`Copy WeChat: ${wechatVal}`}
+            title={isZh ? zhIntro.copyWechatTitle(wechatVal) : `Copy WeChat: ${wechatVal}`}
           >
             {copiedKey === "wechat" ? <Check size={14} aria-hidden="true" /> : <FaWeixin size={15} aria-hidden="true" />}
-            <span>{copiedKey === "wechat" ? "WeChat Copied" : `WeChat: ${wechatVal}`}</span>
+            <span>{copiedKey === "wechat" ? (isZh ? zhIntro.wechatCopied : "WeChat Copied") : (isZh ? zhIntro.wechatLabel(wechatVal) : `WeChat: ${wechatVal}`)}</span>
           </button>
 
           <a className="intro-pill" href={githubLink} target="_blank" rel="noreferrer">
@@ -421,7 +432,7 @@ export default function IntroStage({ onEnterPortfolio }) {
               onClick={() => setCvOpen(true)}
             >
               <FileText size={14} aria-hidden="true" />
-              <span>CV</span>
+              <span>{isZh ? zhIntro.cvLabel : "CV"}</span>
             </button>
           )}
         </div>
@@ -432,9 +443,9 @@ export default function IntroStage({ onEnterPortfolio }) {
         type="button"
         className="intro-enter-btn"
         onClick={onEnterPortfolio}
-        aria-label="Scroll to academic portfolio"
+        aria-label={isZh ? zhIntro.enterAria : "Scroll to academic portfolio"}
       >
-        <span>Explore Portfolio</span>
+        <span>{isZh ? zhIntro.enterLabel : "Explore Portfolio"}</span>
         <ArrowDown size={15} aria-hidden="true" />
       </button>
 
@@ -443,8 +454,8 @@ export default function IntroStage({ onEnterPortfolio }) {
         type="button"
         className="intro-pause-btn"
         onClick={() => setPaused((v) => !v)}
-        aria-label={paused ? "Resume background animation" : "Pause background animation"}
-        title={paused ? "Resume animation" : "Pause animation"}
+        aria-label={paused ? (isZh ? zhIntro.resumeLabel : "Resume background animation") : (isZh ? zhIntro.pauseLabel : "Pause background animation")}
+        title={paused ? (isZh ? zhIntro.resumeLabel : "Resume animation") : (isZh ? zhIntro.pauseLabel : "Pause animation")}
       >
         {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
       </button>

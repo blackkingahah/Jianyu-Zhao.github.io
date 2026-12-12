@@ -196,3 +196,7 @@ a.news-ref:hover {
 :root[data-theme="dark"] .news-footer-toggle:hover {
     background: var(--theme-surface-strong);
 }
+
+:root[data-lang="zh"] .news-ref {
+    font-style: normal;
+}

@@ -5,6 +5,9 @@ import { hero, education, awards, isSectionVisible } from "../siteConfig";
 import recommendations from "../../config/paper-recommendations.json";
 import { isDailyPapersVisible } from "../utils/sectionVisibility";
 import useColorMode from "../hooks/useColorMode";
+import { useLanguage } from "../i18n/LanguageContext";
+import { zhNavLabels, zhUi } from "../i18n/zhContent";
+import LanguageSwitch from "./LanguageSwitch";
 
 function DailyPaperIcon(props) {
   return <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -28,8 +31,11 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [colorMode, toggleColorMode] = useColorMode();
+  const { isZh } = useLanguage();
   const ModeIcon = colorMode === "dark" ? Sun : Moon;
-  const modeLabel = colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  const modeLabel = colorMode === "dark"
+    ? (isZh ? zhUi.headerSwitchLight : "Switch to light mode")
+    : (isZh ? zhUi.headerSwitchDark : "Switch to dark mode");
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY >= 20);
     updateHeader();
@@ -43,18 +49,22 @@ export default function Header() {
   };
   return (
     <header style={{ "--nav-count": NAV.length }} className={`header-wrapper ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "menu-open" : ""}`}><div className="header-container">
-      <button className="header-name brand-button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-        <img className="brand-logo" src={hero.brandLogo} alt={`${hero.name} logo`} />
-      </button>
+      <div className="header-left">
+        <LanguageSwitch variant="header" />
+        <button className="header-name brand-button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <img className="brand-logo" src={hero.brandLogo} alt={`${hero.name} logo`} />
+        </button>
+      </div>
       <nav className={`header-nav ${menuOpen ? "show" : ""}`}>{NAV.map((item) => {
         const Icon = item.icon;
-        return <button key={item.id} className="nav-item" onClick={() => handleClick(item.id)}><span className="nav-item-content"><Icon aria-hidden="true" />{item.label}</span></button>;
+        const label = isZh ? (zhNavLabels[item.id] || item.label) : item.label;
+        return <button key={item.id} className="nav-item" onClick={() => handleClick(item.id)}><span className="nav-item-content"><Icon aria-hidden="true" />{label}</span></button>;
       })}</nav>
       <div className="header-actions">
         <button type="button" className="theme-toggle" aria-label={modeLabel} title={modeLabel} onClick={toggleColorMode}>
           <ModeIcon aria-hidden="true" size={19} strokeWidth={1.8} />
         </button>
-        <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}><span className="bar bar1" /><span className="bar bar2" /><span className="bar bar3" /></button>
+        <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (isZh ? zhUi.headerCloseMenu : "Close menu") : (isZh ? zhUi.headerOpenMenu : "Open menu")} aria-expanded={menuOpen}><span className="bar bar1" /><span className="bar bar2" /><span className="bar bar3" /></button>
       </div>
     </div></header>
   );

@@ -11,6 +11,7 @@ import "./css/Typography.css";
 import News from "./components/News.jsx";
 import Projects from "./components/Projects.jsx";
 import AcademicBackground from "./components/AcademicBackground.jsx";
+import LanguageProvider from "./i18n/LanguageProvider.jsx";
 
 function App() {
     const [inIntro, setInIntro] = useState(true);
@@ -37,26 +38,28 @@ function App() {
     }, []);
 
     return (
-        <div className={`App${inIntro ? " is-in-intro" : ""}`}>
-            <Header />
-            <IntroStage onEnterPortfolio={handleEnterPortfolio} />
-            <div className="main-layout" id="portfolio-main">
-                <div className="left-hero">
-                    <Hero />
-                </div>
-                <div className="right-content">
-                    <div className="content-shell">
-                        <About />
-                        <News />
-                        <Publications />
-                        <Projects />
-                        <Experience />
-                        <AcademicBackground />
+        <LanguageProvider>
+            <div className={`App${inIntro ? " is-in-intro" : ""}`}>
+                <Header />
+                <IntroStage onEnterPortfolio={handleEnterPortfolio} />
+                <div className="main-layout" id="portfolio-main">
+                    <div className="left-hero">
+                        <Hero />
+                    </div>
+                    <div className="right-content">
+                        <div className="content-shell">
+                            <About />
+                            <News />
+                            <Publications />
+                            <Projects />
+                            <Experience />
+                            <AcademicBackground />
+                        </div>
                     </div>
                 </div>
+                <Footer />
             </div>
-            <Footer />
-        </div>
+        </LanguageProvider>
     );
 }
 

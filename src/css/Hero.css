@@ -209,3 +209,19 @@
 :root[data-theme="dark"] :is(.meta-description, .small-text) {
     color: var(--page-muted);
 }
+
+:root[data-lang="zh"] .meta-name {
+    font-style: normal;
+    letter-spacing: 0.08em;
+}
+
+:root[data-lang="zh"] .meta-linkitem {
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 7px 12px;
+}
+
+:root[data-lang="zh"] .small-text {
+    font-style: normal;
+}

@@ -1,8 +1,10 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import { AiOutlineCheck, AiOutlineCopy, AiOutlineFileText } from "react-icons/ai";
 import "../css/Publications.css";
-import { publications } from "../siteConfig";
+import { publications as basePublications } from "../siteConfig";
 import { fetchScholarCitations, resolveCitationCount } from "../utils/scholarCitations";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getLocalizedPublications, zhUi } from "../i18n/zhContent";
 
 const loadPublicationPreview = () => import("./PublicationPreview");
 const PublicationPreview = lazy(loadPublicationPreview);
@@ -21,10 +23,15 @@ function copyText(text) {
 }
 
 export default function Publications() {
+  const { lang, isZh } = useLanguage();
+  const publications = getLocalizedPublications(basePublications, lang);
   const [copiedPaper, setCopiedPaper] = useState("");
   const [bursts, setBursts] = useState([]);
   const [citationMap, setCitationMap] = useState({});
-  const [abstractPaper, setAbstractPaper] = useState(null);
+  const [abstractPaperId, setAbstractPaperId] = useState(null);
+  const abstractPaper = abstractPaperId
+    ? publications.find((item) => item.id === abstractPaperId) || null
+    : null;
 
   useEffect(() => {
     let active = true;
@@ -53,10 +60,11 @@ export default function Publications() {
           </span>
         ))}
       </div>
-      <div className="card-title">Publications</div>
+      <div className="card-title">{isZh ? zhUi.publicationsTitle : "Publications"}</div>
       <div className="publications-list">
-        {publications.map((paper) => {
-          const citationCount = resolveCitationCount(paper.title, citationMap);
+        {publications.map((paper, paperIdx) => {
+          const baseTitle = basePublications[paperIdx]?.title || paper.title;
+          const citationCount = resolveCitationCount(baseTitle, citationMap);
           return (
           <article className="publication-card" id={paper.id} key={paper.id}>
             <img className="publication-image" src={paper.image} alt="" loading="lazy" decoding="async" />
@@ -67,10 +75,10 @@ export default function Publications() {
               </div>
               <h3 className="publication-title">
                 {paper.abstract ? (
-                  <button className="publication-abstract-trigger" type="button" aria-haspopup="dialog" aria-label={`Preview paper: ${paper.title}`}
+                  <button className="publication-abstract-trigger" type="button" aria-haspopup="dialog" aria-label={isZh ? zhUi.pubPreviewAria(paper.title) : `Preview paper: ${paper.title}`}
                     onPointerEnter={() => { void loadPublicationPreview(); }}
                     onFocus={() => { void loadPublicationPreview(); }}
-                    onClick={() => setAbstractPaper(paper)}>
+                    onClick={() => setAbstractPaperId(paper.id)}>
                     {paper.title}
                   </button>
                 ) : paper.title}
@@ -78,21 +86,21 @@ export default function Publications() {
               <div className="publication-author-row">
                 <div className="publication-authors">{paper.authors.map((author, index) => author.strong ? <strong key={index}>{author.text}</strong> : <React.Fragment key={index}>{author.text}</React.Fragment>)}</div>
                 <div className="publication-author-tags">
-                  {Number.isFinite(citationCount) && citationCount > 0 && <span className="publication-author-tag is-citation">Cited by {citationCount}</span>}
+                  {Number.isFinite(citationCount) && citationCount > 0 && <span className="publication-author-tag is-citation">{isZh ? zhUi.pubCitedBy(citationCount) : `Cited by ${citationCount}`}</span>}
                   {paper.authorTag && <span className={`publication-author-tag is-${paper.authorTag.type}`}>{paper.authorTag.type === "rank" && <span className="challenge-trophy" aria-hidden="true">🏆</span>}{paper.authorTag.label}</span>}
                 </div>
               </div>
               <div className="publication-tags">{paper.tags.map((tag) => <span className="tag-item-show" key={tag}>{tag}</span>)}</div>
               <div className="publication-links">
                 {!paper.link.startsWith("#") && (
-                  <a href={paper.link} target="_blank" rel="noreferrer"><AiOutlineFileText aria-hidden="true" />Paper</a>
+                  <a href={paper.link} target="_blank" rel="noreferrer"><AiOutlineFileText aria-hidden="true" />{isZh ? zhUi.pubPaper : "Paper"}</a>
                 )}
                 {paper.abstract && (
-                  <button type="button" onClick={() => setAbstractPaper(paper)}><AiOutlineFileText aria-hidden="true" />Preview</button>
+                  <button type="button" onClick={() => setAbstractPaperId(paper.id)}><AiOutlineFileText aria-hidden="true" />{isZh ? zhUi.pubPreview : "Preview"}</button>
                 )}
                 <button className={`publication-cite${copiedPaper === paper.id ? " is-copied" : ""}`} type="button" onClick={(event) => copyCitation(paper, event)}>
                   {copiedPaper === paper.id ? <AiOutlineCheck aria-hidden="true" /> : <AiOutlineCopy aria-hidden="true" />}
-                  {copiedPaper === paper.id ? "Copied" : "Cite"}
+                  {copiedPaper === paper.id ? (isZh ? zhUi.pubCopied : "Copied") : (isZh ? zhUi.pubCite : "Cite")}
                 </button>
                 <span className="publication-citation-preview">{paper.citation}</span>
               </div>
@@ -101,7 +109,7 @@ export default function Publications() {
           );
         })}
       </div>
-      {abstractPaper && <Suspense fallback={null}><PublicationPreview paper={abstractPaper} papers={publications} onChange={setAbstractPaper} onClose={() => setAbstractPaper(null)} onCopy={copyCitation} copied={copiedPaper} /></Suspense>}
+      {abstractPaper && <Suspense fallback={null}><PublicationPreview paper={abstractPaper} papers={publications} onChange={(nextPaper) => setAbstractPaperId(nextPaper?.id || null)} onClose={() => setAbstractPaperId(null)} onCopy={copyCitation} copied={copiedPaper} /></Suspense>}
     </section>
   );
 }

@@ -1,8 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import "../css/Experience.css";
-import { experiences } from "../siteConfig";
+import { experiences as baseExperiences } from "../siteConfig";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getLocalizedExperiences, zhUi } from "../i18n/zhContent";
 
 export default function Experience() {
+  const { lang, isZh } = useLanguage();
+  const experiences = getLocalizedExperiences(baseExperiences, lang);
   const timelineRef = useRef(null);
 
   useEffect(() => {
@@ -126,10 +130,10 @@ export default function Experience() {
 
   return (
     <section className="experience" id="experience">
-      <div className="card-title">Experience</div>
+      <div className="card-title">{isZh ? zhUi.experienceTitle : "Experience"}</div>
       <div className="timeline-container" ref={timelineRef}>
-        {experiences.map((experience) => (
-          <article className="timeline-item" key={experience.organization}>
+        {experiences.map((experience, idx) => (
+          <article className="timeline-item" key={experience.logo || idx}>
             <div className="timeline-year">{experience.period.slice(0, 4)}</div>
             <div className="timeline-content">
               <div className="org-logo-container">
@@ -147,8 +151,8 @@ export default function Experience() {
                   </div>
                 </div>
                 <ul className="exp-details">
-                  {experience.details.map((detail) => (
-                    <li key={detail.label}>
+                  {experience.details.map((detail, detailIdx) => (
+                    <li key={detailIdx}>
                       <span><span className="exp-project-name">{detail.label}</span> {detail.text}</span>
                     </li>
                   ))}
