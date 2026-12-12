@@ -22,7 +22,7 @@ export const zhIntro = {
   credentials: {
     sigs: {
       title: "清华大学 SIGS",
-      badge: "2026.10–至今",
+      badge: "2026.10–2027.01",
       sub: "科研实习生 · 视频生成与 GUI RSI",
       logoAlt: "清华大学校徽",
     },
@@ -65,7 +65,7 @@ export const zhAbout = {
       { text: "。" },
     ],
     [
-      { text: "自 2026 年 10 月至今（2026.10 – 至今），我在" },
+      { text: "2026 年 10 月至 2027 年 1 月（2026.10 – 2027.01），我在" },
       { text: "清华大学深圳国际研究生院（Tsinghua SIGS）", strong: true },
       { text: "担任科研实习生，从事可控视频生成与 GUI Agent RSI 研究。此前（2026.04 – 2026.08），我于" },
       { text: "北京大学计算机学院（PKU）", strong: true },
@@ -286,7 +286,7 @@ export const zhProjects = [
 export const zhExperiences = [
   {
     organization: "清华大学深圳国际研究生院（清华大学）",
-    period: "2026.10 — 至今",
+    period: "2026.10 — 2027.01",
     location: "中国 · 深圳",
     role: "科研实习生 · 可控视频生成与 GUI Agent RSI",
     details: [
@@ -401,7 +401,7 @@ export const zhHero = {
   title: "本科生 · 河北工业大学（211 工程）",
   descriptions: [
     "河北工业大学 (211) · 综测 1/136 · 绩点 2/136",
-    "清华大学 SIGS（2026.10–至今）",
+    "清华大学 SIGS（2026.10–2027.01）",
     "北京大学前科研实习生（2026.04–2026.08）",
     "视频生成、空间智能与 GUI RSI",
   ],

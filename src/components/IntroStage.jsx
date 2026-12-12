@@ -253,7 +253,7 @@ export default function IntroStage({ onEnterPortfolio }) {
       logo: tsinghuaLogo,
       logoAlt: isZh ? zhIntro.credentials.sigs.logoAlt : "Tsinghua University seal",
       title: isZh ? zhIntro.credentials.sigs.title : "Tsinghua SIGS",
-      badge: isZh ? zhIntro.credentials.sigs.badge : "2026.10–Present",
+      badge: isZh ? zhIntro.credentials.sigs.badge : "2026.10–2027.01",
       sub: isZh ? zhIntro.credentials.sigs.sub : "Research Intern · Video Gen & RSI",
       targetId: "experience",
     },
