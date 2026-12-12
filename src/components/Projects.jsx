@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../css/Projects.css";
-import { Cpu, Maximize2, Pause, Play, RotateCcw, ScanEye, Smartphone, X } from "lucide-react";
+import { Cpu, FileText, Maximize2, Pause, Play, RotateCcw, ScanEye, Smartphone, X } from "lucide-react";
 import { BsStars } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
 import { SiHuggingface } from "react-icons/si";
@@ -13,9 +13,10 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { getLocalizedProjects, zhUi } from "../i18n/zhContent";
 
 const actionDetails = {
-  app: { label: "App", Icon: Smartphone },
-  github: { label: "GitHub", Icon: FaGithub },
-  demo: { label: "Demo", Icon: SiHuggingface },
+  app: { label: "App", zhLabel: "应用", Icon: Smartphone },
+  github: { label: "GitHub", zhLabel: "GitHub", Icon: FaGithub },
+  demo: { label: "Demo", zhLabel: "演示", Icon: SiHuggingface },
+  paper: { label: "Related Team Paper (DOI)", zhLabel: "团队相关论文 (DOI)", Icon: FileText },
 };
 
 const metaIcons = {
@@ -23,6 +24,8 @@ const metaIcons = {
   "Embodied AI": BsStars,
   "Embodied AI · Peking University": BsStars,
   "具身智能 · 北京大学": BsStars,
+  "Competition Project · HEBUT": Cpu,
+  "竞赛项目 · 河北工业大学": Cpu,
   "Computer Vision": ScanEye,
   "ICLR 2027 · CVPR 2027": ScanEye,
   "Engineering & AI": Cpu,
@@ -89,22 +92,41 @@ function ProjectMedia({ project }) {
   return <img className="project-media" src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />;
 }
 
-function ProjectMediaFrame({ project }) {
+function ProjectMediaFrame({ project, onZoom, isZh }) {
   const [ref, visible] = useNearViewport();
+  const canZoom = Boolean(onZoom && !project.video);
   return (
-    <div className="project-media-frame" ref={ref}>
+    <div className={`project-media-frame${canZoom ? " is-zoomable" : ""}`} ref={ref}>
       {visible && (
         <>
           <img className="project-media-backdrop" src={project.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          <ProjectMedia project={project} />
+          {canZoom ? (
+            <button
+              type="button"
+              className="project-media-zoom-btn"
+              aria-haspopup="dialog"
+              aria-label={isZh ? `${zhUi.projZoomDiagram}：${project.title}` : `Enlarge diagram: ${project.title}`}
+              onClick={onZoom}
+            >
+              <ProjectMedia project={project} />
+              <span className="project-media-zoom-badge">
+                <Maximize2 size={11} aria-hidden="true" />
+                <span>{isZh ? zhUi.projZoomDiagram : "Zoom Flowchart"}</span>
+              </span>
+            </button>
+          ) : (
+            <ProjectMedia project={project} />
+          )}
         </>
       )}
     </div>
   );
 }
 
-function ProjectAction({ project }) {
-  const { label, Icon } = actionDetails[project.action];
+function ProjectAction({ project, isZh }) {
+  const details = actionDetails[project.action] || actionDetails.demo;
+  const Icon = details.Icon;
+  const label = isZh ? (details.zhLabel || details.label) : details.label;
   const content = (
     <>
       <Icon size={14} aria-hidden="true" />
@@ -168,6 +190,17 @@ function DemoLightbox({ modal, onClose, isZh }) {
             </figure>
           ))}
         </div>
+      ) : modal.kind === "image" ? (
+        <figure className="project-lightbox-single">
+          <div className="project-lightbox-single-stage">
+            <img src={modal.image} alt={modal.title} />
+          </div>
+          {modal.caption && (
+            <figcaption>
+              <span>{modal.caption}</span>
+            </figcaption>
+          )}
+        </figure>
       ) : (
         <div className="project-lightbox-grid">
           <figure className="project-lightbox-panel">
@@ -425,20 +458,37 @@ export default function Projects() {
 
       {standardProjects.length > 0 && (
         <div className={`project-grid${standardProjects.length === 1 ? " is-single-col" : standardProjects.length === 2 ? " is-two-col" : ""}`}>
-          {standardProjects.map((project, idx) => (
-            <article className="project-card" key={idx}>
-              <ProjectMediaFrame project={project} />
-              <div className="project-body">
-                <ProjectMeta meta={project.meta} />
-                <h3>{project.title}</h3>
-                <p>{project.text}</p>
-                {project.note && <div className="project-note">{project.note}</div>}
-                <div className="project-actions">
-                  <ProjectAction project={project} />
+          {standardProjects.map((project, idx) => {
+            const openDiagram = () => setModal({
+              kind: "image",
+              eyebrow: isZh ? zhUi.projFlowchartEyebrow : "ARCHITECTURE FLOWCHART · TEAM TECHNICAL REFERENCE",
+              title: project.title,
+              image: project.image,
+              caption: isZh
+                ? zhUi.projFlowchartCaption
+                : "CEEMDAN primary decomposition → sample-entropy K-means clustering → VMD secondary decomposition → SSA-optimized CNN-BiLSTM-Attention forecasting network (Ref: Wu et al., International Journal of Green Energy, 2025).",
+            });
+            return (
+              <article className="project-card" key={idx}>
+                <ProjectMediaFrame project={project} onZoom={openDiagram} isZh={isZh} />
+                <div className="project-body">
+                  <ProjectMeta meta={project.meta} />
+                  <h3>{project.title}</h3>
+                  <p>{project.text}</p>
+                  {project.note && <div className="project-note">{project.note}</div>}
+                  <div className="project-actions">
+                    <ProjectAction project={project} isZh={isZh} />
+                    {!project.video && (
+                      <button type="button" className="project-zoom-action" aria-haspopup="dialog" onClick={openDiagram}>
+                        <Maximize2 size={13} aria-hidden="true" />
+                        <span>{isZh ? zhUi.projZoomDiagram : "Zoom Flowchart"}</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
 

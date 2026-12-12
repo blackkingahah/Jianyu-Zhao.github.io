@@ -275,6 +275,12 @@ export const zhProjects = [
       },
     ],
   },
+  {
+    title: "基于混合信号分解与 SSA-CNN-BiLSTM-Attention 的风电功率预测系统",
+    meta: "竞赛项目 · 河北工业大学",
+    text: "2025 年中国大学生计算机设计大赛河北赛区二等奖参赛项目。针对风电功率序列强非平稳性与噪声干扰问题，采用 CEEMDAN 初次模态分解、基于样本熵的 K-means 频段聚类与高频分量 VMD 二次分解，并结合麻雀搜索算法（SSA）优化 CNN-BiLSTM-Attention 时空预测网络（内蒙古风电场实测数据上 R² 达 98.61%，RMSE 较基线降低 71.68%）。",
+    note: "本人贡献：参与 2025 年中国大学生计算机设计大赛（河北赛区二等奖）竞赛建模与方案实现。说明：关联团队已发表期刊论文（Wu et al., International Journal of Green Energy, 2025，见下方 DOI 链接）不含本人署名，此处仅作为团队技术资料参考，不计入本人论文发表列表。",
+  },
 ];
 
 export const zhExperiences = [
@@ -364,6 +370,7 @@ export const zhAwards = [
     title: "中国大学生计算机设计大赛河北赛区二等奖",
     organization: "中国大学生计算机设计大赛组委会",
     year: "2025",
+    description: "参赛项目聚焦基于 CEEMDAN–VMD 双重分解与 SSA-CNN-BiLSTM-Attention 的超短期风电功率预测（团队相关技术论文参考：Wu et al., International Journal of Green Energy, 2025, DOI: 10.1080/15435075.2025.2560575；本人非该已发表论文署名作者）。",
   },
   {
     title: "河北工业大学一等奖学金",
@@ -462,6 +469,9 @@ export const zhUi = {
   projModalInputTitle: "稀疏 3D 点云渲染",
   projModalInputCaption: "沿相机轨迹反投影得到的稀疏 2D 视角，黑色区域表示未观测到的遮挡空洞。",
   projModalClose: "关闭预览",
+  projZoomDiagram: "查看流程图",
+  projFlowchartEyebrow: "方法架构流程图 · 团队技术资料参考",
+  projFlowchartCaption: "CEEMDAN 初次分解 → 样本熵 K-means 聚类 → 高频 VMD 二次分解 → SSA 优化 CNN-BiLSTM-Attention 预测网络（参考：Wu et al., International Journal of Green Energy, 2025）。",
   experienceTitle: "科研经历",
   educationTitle: "教育背景",
   awardsTitle: "荣誉奖项与证书",

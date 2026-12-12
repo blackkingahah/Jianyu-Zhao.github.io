@@ -44,5 +44,14 @@
         "outputImage": "assets/projects/pku-gen-f3.jpg"
       }
     ]
+  },
+  {
+    "title": "Hybrid Signal Decomposition & SSA-CNN-BiLSTM-Attention for Wind Power Forecasting",
+    "image": "assets/projects/wind-forecasting-flowchart.webp",
+    "meta": "Competition Project · HEBUT",
+    "text": "Competition project awarded Hebei Provincial Second Prize in the 2025 Chinese Collegiate Computing Competition. The framework targets non-stationary ultra-short-term wind power forecasting by combining CEEMDAN primary mode decomposition, sample-entropy K-means frequency clustering, VMD secondary decomposition of high-frequency components, and a Sparrow Search Algorithm (SSA)-optimized CNN-BiLSTM-Attention spatiotemporal network (achieving R² = 98.61% and 71.68% RMSE reduction on Inner Mongolia wind-farm data).",
+    "note": "Personal contribution: competition modeling and implementation for the 2025 Chinese Collegiate Computing Competition (Hebei Provincial Second Prize). Note: The related HEBUT lab/team journal article (J. Wu, Y. Tang, J. Niu & L. Guo, International Journal of Green Energy, 2025; DOI linked below) does not list Jianyu Zhao as a co-author and is cited here strictly as the team's technical reference.",
+    "action": "paper",
+    "link": "https://doi.org/10.1080/15435075.2025.2560575"
   }
 ]

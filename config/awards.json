@@ -18,7 +18,8 @@
     {
       "title": "Hebei Provincial Second Prize — Chinese Collegiate Computing Competition",
       "organization": "Chinese Collegiate Computing Competition (中国大学生计算机设计大赛河北赛区二等奖)",
-      "year": "2025"
+      "year": "2025",
+      "description": "Competition project on ultra-short-term wind power forecasting via CEEMDAN–VMD dual decomposition and SSA-CNN-BiLSTM-Attention (technical reference: related HEBUT team paper by Wu et al., International Journal of Green Energy, 2025, DOI: 10.1080/15435075.2025.2560575; Jianyu Zhao is not a listed author on that published article)."
     },
     {
       "title": "University First-Class Scholarship",

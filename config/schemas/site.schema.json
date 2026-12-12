@@ -100,7 +100,7 @@
       "properties": {
         "title": { "$ref": "#/$defs/text" }, "image": { "$ref": "#/$defs/asset" }, "video": { "$ref": "#/$defs/asset" },
         "meta": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" },
-        "action": { "enum": ["app", "github", "demo"] }, "link": { "$ref": "#/$defs/link" },
+        "action": { "enum": ["app", "github", "demo", "paper"] }, "link": { "$ref": "#/$defs/link" },
         "featured": { "type": "boolean" },
         "demos": { "type": "array", "items": {
           "type": "object", "additionalProperties": false, "required": ["label", "video", "poster"],
