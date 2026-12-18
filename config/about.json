@@ -16,11 +16,11 @@
       { "text": "Research Intern at Tsinghua Shenzhen International Graduate School (Tsinghua SIGS)", "strong": true },
       { "text": ", working on controllable video generation and GUI Agent RSI. Previously (2026.04 – 2026.08), I completed a research internship at the " },
       { "text": "School of Computer Science, Peking University (PKU)", "strong": true },
-      { "text": ", building camera-controlled streaming world models for cross-view object consistency from sparse imagery. In computer vision, I led an anonymized sole first-author visual restoration manuscript under review at " },
-      { "text": "ICLR 2027 (review scores 3/3/2, avg. 2.67/4.0, ~Top 20%–25%)", "strong": true },
-      { "text": " and co-first-authored (advisor 1st, 2nd listed) an anonymized one-step generative visual restoration manuscript under review at " },
+      { "text": ", building camera-controlled streaming world models for cross-view object consistency from sparse imagery. In computer vision, I led the sole first-author paper GeoHaze (geometry-conditioned spectral propagation for structure-preserving image dehazing), accepted as a poster at " },
+      { "text": "ICLR 2027 (Poster)", "strong": true },
+      { "text": ", and co-first-authored (advisor 1st, 2nd listed) an anonymized one-step generative visual restoration manuscript under review at " },
       { "text": "CVPR 2027", "strong": true },
-      { "text": " (titles and technical specifics withheld for double-blind review). Beyond research, I won the 15th \"Challenge Cup\" Hebei Provincial Special Prize and the 2025 CUMCM National Second Prize." }
+      { "text": " (CVPR title and technical specifics withheld for double-blind review). Beyond research, I won the 15th \"Challenge Cup\" Hebei Provincial Special Prize and the 2025 CUMCM National Second Prize." }
     ]
   ],
   "quote": {

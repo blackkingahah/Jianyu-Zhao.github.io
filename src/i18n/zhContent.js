@@ -69,11 +69,11 @@ export const zhAbout = {
       { text: "清华大学深圳国际研究生院（Tsinghua SIGS）", strong: true },
       { text: "担任科研实习生，从事可控视频生成与 GUI Agent RSI 研究。此前（2026.04 – 2026.08），我于" },
       { text: "北京大学计算机学院（PKU）", strong: true },
-      { text: "完成科研实习，研究面向稀疏图像的相机可控流式 3D 世界模型与跨视角物体一致性。计算机视觉方面，我以独立第一作者完成视觉复原匿名论文并投稿 " },
-      { text: "ICLR 2027（评审分数 3/3/2，均分 2.67/4.0，约前 20%–25%）", strong: true },
-      { text: "，并以共同第一作者（导师共一第一、本人共一第二）完成一步生成先验视觉复原匿名论文投稿 " },
+      { text: "完成科研实习，研究面向稀疏图像的相机可控流式 3D 世界模型与跨视角物体一致性。计算机视觉方面，我以独立第一作者完成论文 GeoHaze（几何条件谱传播的结构保持图像去雾），已被 " },
+      { text: "ICLR 2027 接收为 Poster", strong: true },
+      { text: "；并以共同第一作者（导师共一第一、本人共一第二）完成一步生成先验视觉复原匿名论文，投稿 " },
       { text: "CVPR 2027", strong: true },
-      { text: "（双盲评审期间按规范隐去具体题目与技术细节）。此外，我曾获第十五届“挑战杯”河北省特等奖及 2025 年全国大学生数学建模竞赛国家二等奖。" },
+      { text: "（CVPR 论文题目与技术细节在双盲评审期间隐去）。此外，我曾获第十五届“挑战杯”河北省特等奖及 2025 年全国大学生数学建模竞赛国家二等奖。" },
     ],
   ],
   quote: {
@@ -83,6 +83,16 @@ export const zhAbout = {
 };
 
 export const zhNewsItems = [
+  {
+    date: "2026.12",
+    segments: [
+      { text: "独立第一作者论文 " },
+      { text: "GeoHaze: Geometry-Conditioned Spectral Propagation for Structure-Preserving Image Dehazing", strong: true },
+      { text: " 被 " },
+      { text: "ICLR 2027 接收为 Poster", strong: true },
+      { text: "。" },
+    ],
+  },
   {
     date: "2026.11",
     segments: [
@@ -108,9 +118,7 @@ export const zhNewsItems = [
       { text: "独立第一作者", strong: true },
       { text: "向 " },
       { text: "ICLR 2027", strong: true },
-      { text: " 投稿几何引导视觉复原论文（双盲匿名评审中），获得评审分数 " },
-      { text: "3/3/2（均分 2.67/4.0，约前 20%–25%）", strong: true },
-      { text: "。" },
+      { text: " 投稿图像去雾论文 GeoHaze。" },
     ],
   },
   {
@@ -151,19 +159,19 @@ export const zhNewsItems = [
 
 export const zhPublicationsById = {
   "iclr2027-restoration": {
-    title: "面向恶劣条件的几何引导视觉复原（双盲匿名）",
-    abstract: "在严重环境与成像退化条件下恢复清晰且结构一致的视觉场景仍具挑战，尤其当从退化观测估计出的辅助几何先验存在噪声或偏差时更是如此。本文探索了一种几何引导的视觉复原范式，将结构条件与外观重建解耦，在多样成像场景中显著提升全局结构一致性与对几何扰动的鲁棒性。该论文目前正处于 ICLR 2027 双盲评审阶段（评审分数 3/3/2，均分 2.67/4.0，1–4 分制下约位于前 20%–25%）。双盲评审期间按规范隐去具体论文题目、模块命名、合作者名单及详细实验表格，将于录用决定公布后公开。",
+    title: "GeoHaze: Geometry-Conditioned Spectral Propagation for Structure-Preserving Image Dehazing",
+    abstract: "浓雾会抹去自然与遥感图像中的纹理并使结构恢复变得困难，而将单目深度直接融合进 RGB 特征又容易把几何误差带入复原结果。GeoHaze 是一种几何条件谱传播去雾网络：利用单目深度引导 RGB 特征的阻尼波传播，使场景结构沿几何传播，并通过高低频解耦分别恢复场景结构与纹理细节。该设计提升了结构一致性，并显著降低了模型对含噪、模糊或偏移深度的敏感性。论文已被 ICLR 2027 接收为 Poster。",
     authors: [
       { text: "赵健宇（Jianyu Zhao）", strong: true },
-      { text: " 等（双盲评审期间隐去其余合作者）" },
+      { text: " 等" },
     ],
     authorTag: {
-      label: "独立第一作者 · 评审 3/3/2（均分 2.67/4 · 约前 20%–25%）",
+      label: "独立第一作者 · 已录用（Poster）",
       type: "rank",
     },
-    venue: "ICLR 2027 · 在投",
-    tags: ["计算机视觉", "视觉复原", "几何引导", "双盲评审"],
-    citation: "J. Zhao et al., “Geometry-Guided Visual Restoration under Adverse Conditions (Title Anonymized),” Manuscript under review at ICLR 2027 (Review scores: 3/3/2, avg. 2.67/4.0, ~Top 20%–25%), 2026.",
+    venue: "ICLR 2027 · Poster",
+    tags: ["计算机视觉", "图像去雾", "几何条件传播", "结构保持"],
+    citation: "J. Zhao et al., “GeoHaze: Geometry-Conditioned Spectral Propagation for Structure-Preserving Image Dehazing,” in Proc. International Conference on Learning Representations (ICLR), 2027 (Poster).",
   },
   "cvpr2027-onestep-restoration": {
     title: "面向真实场景视觉复原的空间自适应一步生成先验（双盲匿名）",
@@ -185,30 +193,30 @@ export const zhPublicationsById = {
 
 export const zhPublicationPreviewsById = {
   "iclr2027-restoration": {
-    name: "匿名在投论文 · ICLR 2027",
-    category: "计算机视觉 · 双盲在投 · 评审 3/3/2（约前 20%–25%）",
-    takeaway: "将存在不确定性的几何引导与外观重建解耦，实现强鲁棒、结构一致的视觉复原。",
-    intro: "在严重视觉退化场景下，辅助几何先验可提供关键的非局部布局线索，但直接将含噪几何特征融合到外观表征中容易传播结构伪影。本篇独立第一作者论文探索了一种解耦的几何条件复原框架，目前正处于 ICLR 2027 双盲评审阶段（初审分数 3/3/2，均分 2.67/4.0，约前 20%–25%）。双盲评审结束前隐去具体方法命名、模块细节与基准对比表。",
-    headline: "核心思路概览（双盲匿名）",
-    figureCaption: "图 1 · 纯 RGB 复原、直接深度融合与几何引导传播的效果对比（ICLR 2027 双盲评审期间已隐去具体标题与架构细节）。",
+    name: "GeoHaze",
+    category: "计算机视觉 · ICLR 2027 · POSTER",
+    takeaway: "以单目深度引导 RGB 特征的阻尼波传播，并通过高低频解耦分别恢复场景结构与纹理细节。",
+    intro: "在浓雾条件下，深度信息可提供关键的非局部布局线索，但将存在误差的深度直接融合进外观特征会把几何误差带入复原结果。本篇独立第一作者论文提出 GeoHaze——面向自然与遥感图像、结构保持的几何条件谱传播去雾网络，已被 ICLR 2027 接收为 Poster。",
+    headline: "方法概览",
+    figureCaption: "图 1 · 纯 RGB 复原、直接深度融合与几何引导传播的效果对比。",
     steps: [
       {
-        title: "解耦式结构条件建模",
-        text: "分离视觉外观建模与辅助几何先验，使含噪边界仅用于引导特征交互而不直接污染纹理重建。",
+        title: "深度条件的波传播",
+        text: "利用单目深度引导 RGB 特征的阻尼波传播，并自适应调节波速与阻尼，使结构沿场景几何传播而不是被直接融合。",
       },
       {
-        title: "自适应多尺度复原",
-        text: "结合全局非局部上下文聚合与多尺度频域/细节精细化，同时保持连贯的场景布局与细腻纹理。",
+        title: "高低频解耦",
+        text: "几何门控的频率解耦分别重建场景结构与纹理细节，在保持连贯布局的同时恢复细腻纹理。",
       },
       {
-        title: "扰动鲁棒性与验证",
-        text: "在多样自然与遥感退化场景及受控几何扰动测试中均取得验证，完整实验结果将在录用后公布。",
+        title: "对深度扰动的鲁棒性",
+        text: "在自然图像与遥感基准上验证，并在深度输入的高斯噪声、模糊与边缘偏移三类受控扰动下测试鲁棒性。",
       },
     ],
-    method: "以独立第一作者主导全部科研流程，涵盖问题定义、紧凑网络架构设计、多卡集群训练、消融实验分析与论文撰写。在 ICLR 2027 的 1–4 评分制下获得 3/3/2（均分 2.67/4.0，约位列全部投稿前 20%–25%）。",
+    method: "以独立第一作者主导全部科研流程，涵盖问题定义、网络设计、多卡集群训练、对比与消融实验及论文撰写。该论文已被 ICLR 2027 接收为 Poster。",
     labels: {
       idea: "研究方向",
-      method: "双盲摘要",
+      method: "方法简介",
       abstract: "论文摘要",
     },
   },
@@ -328,7 +336,7 @@ export const zhExperiences = [
     details: [
       {
         label: "计算机视觉：",
-        text: "以独立第一作者完成几何引导视觉复原论文（ICLR 2027 双盲在投；评审 3/3/2，均分 2.67/4.0，约前 20%–25%），并以共同第一作者（导师第一、本人第二）完成一步生成先验视觉复原论文（CVPR 2027 双盲在投）；具体题目与技术细节按双盲规范匿名。",
+        text: "以独立第一作者完成论文 GeoHaze（几何条件谱传播的结构保持图像去雾，ICLR 2027 Poster），并以共同第一作者（导师第一、本人第二）完成一步生成先验视觉复原论文（CVPR 2027 双盲在投）；CVPR 论文题目与技术细节按双盲规范匿名。",
       },
       {
         label: "学科竞赛与荣誉：",

@@ -54,7 +54,8 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
   const [relatedPdf, setRelatedPdf] = useState(null);
   const localizedStory = getLocalizedPublicationPreview(paper.id, stories[paper.id], lang);
   const story = resolvePublicationPreview(paper, localizedStory);
-  const hasPaperPdf = Boolean(paper.pdfUrl || /^https?:\/\//i.test(paper.link));
+  const isForumLink = /openreview\.net\/forum/i.test(paper.link || "");
+  const hasPaperPdf = Boolean(paper.pdfUrl || (/^https?:\/\//i.test(paper.link) && !isForumLink));
   const hasExternalSource = /^https?:\/\//i.test(story.source);
   const layout = story.template;
   const index = papers.findIndex(item => item.id === paper.id);
@@ -112,7 +113,7 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
         <div className="study-byline">
         <p className="study-authors">{paper.authors.map((author, i) => author.strong ? <strong key={i}>{author.text}</strong> : <React.Fragment key={i}>{author.text}</React.Fragment>)}</p>
         <div className="study-resources">
-          <button ref={paperButton} type="button" onClick={() => { if (hasPaperPdf) setPdfOpen(true); else setPdfNotice(true); }} aria-haspopup="dialog"><FileText aria-hidden="true" />{pdfNotice && !hasPaperPdf ? (isZh ? zhUi.previewUnderReview : "Under Review") : (isZh ? zhUi.pubPaper : "Paper")}</button>
+          <button ref={paperButton} type="button" onClick={() => { if (hasPaperPdf) setPdfOpen(true); else if (isForumLink) window.open(paper.link, "_blank", "noopener,noreferrer"); else setPdfNotice(true); }} aria-haspopup="dialog"><FileText aria-hidden="true" />{pdfNotice && !hasPaperPdf ? (isZh ? zhUi.previewUnderReview : "Under Review") : (isZh ? zhUi.pubPaper : "Paper")}</button>
           {story.source !== paper.link && hasExternalSource && <a href={story.source} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" />{isZh ? zhUi.previewFullText : "Full text"}</a>}
           <button type="button" onClick={event => onCopy(paper, event, false)}><Quote aria-hidden="true" /><span aria-live="polite">{copied === paper.id ? (isZh ? zhUi.pubCopied : "Copied") : (isZh ? zhUi.pubCite : "Cite")}</span></button>
         </div>

@@ -2,27 +2,27 @@
   {
     "id": "iclr2027-restoration",
     "image": "assets/publications/iclr2027-fig1.webp",
-    "title": "Geometry-Guided Visual Restoration under Adverse Conditions (Title Anonymized)",
-    "abstract": "Restoring clear, structure-consistent visual scenes under severe environmental and imaging degradation remains challenging, particularly when auxiliary geometric priors inferred from degraded observations are noisy or unreliable. This manuscript investigates a geometry-guided visual restoration paradigm that decouples structural conditioning from appearance reconstruction, improving global structural coherence and robustness to geometric perturbations across diverse imaging scenarios. The manuscript is currently under double-blind review at ICLR 2027 (review scores: 3/3/2, average 2.67/4.0, approximately Top 20%–25% under the 1–4 rating scale). Specific paper title, module names, co-author list, figures, and detailed quantitative benchmarks are intentionally abstracted during review and will be disclosed upon decision.",
+    "title": "GeoHaze: Geometry-Conditioned Spectral Propagation for Structure-Preserving Image Dehazing",
+    "abstract": "Dense haze erases texture and makes structure recovery difficult in both natural and remote-sensing scenes, and directly fusing monocular depth into RGB features can inject geometric errors into the restoration. GeoHaze is a geometry-conditioned spectral propagation dehazing network: monocular depth guides damped wave propagation over RGB features so that scene structure is propagated along geometry, while a high/low-frequency decoupling stage restores scene structure and texture detail separately. The design improves structural coherence and markedly reduces sensitivity to noisy, blurred, or shifted depth cues. Accepted as a poster at ICLR 2027.",
     "authors": [
       { "text": "Jianyu Zhao", "strong": true },
-      { "text": " et al. (Co-authors anonymized during double-blind review)" }
+      { "text": " et al." }
     ],
     "authorTag": {
-      "label": "Sole 1st Author · Review 3/3/2 (Avg. 2.67/4 · ~Top 20%–25%)",
+      "label": "Sole 1st Author · Accepted (Poster)",
       "type": "rank"
     },
-    "venue": "ICLR 2027 · Under Review",
+    "venue": "ICLR 2027 · Poster",
     "ccf": "CCF-A",
     "venueType": "conference",
     "tags": [
       "Computer Vision",
-      "Visual Restoration",
-      "Geometry Guidance",
-      "Double-Blind Review"
+      "Image Dehazing",
+      "Geometry-Conditioned Propagation",
+      "Structure Preservation"
     ],
-    "link": "#iclr2027-restoration",
-    "citation": "J. Zhao et al., “Geometry-Guided Visual Restoration under Adverse Conditions (Title Anonymized),” Manuscript under review at ICLR 2027 (Review scores: 3/3/2, avg. 2.67/4.0, ~Top 20%–25%), 2026."
+    "link": "https://openreview.net/forum?id=e4BdeJw74a",
+    "citation": "J. Zhao et al., “GeoHaze: Geometry-Conditioned Spectral Propagation for Structure-Preserving Image Dehazing,” in Proc. International Conference on Learning Representations (ICLR), 2027 (Poster)."
   },
   {
     "id": "cvpr2027-onestep-restoration",
